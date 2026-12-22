@@ -1,0 +1,9 @@
+# Raw data and third-party documents are never committed
+data/raw/
+__pycache__/
+.venv/
+.env
+.DS_Store
+
+# Rebuilt from data/raw by scripts/build_interim.py
+data/interim/
