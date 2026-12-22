@@ -1,0 +1,51 @@
+{
+ "file": "2023/2023_Anexo_II_Portaria_STN_642_Leiaute_MSC_19Fev24.xlsx",
+ "24_account": {
+  "codes": 36,
+  "without_description": []
+ },
+ "24_expenditure": {
+  "codes": 249,
+  "without_description": []
+ },
+ "24_revenue": {
+  "codes": 150,
+  "without_description": [
+   "71210101",
+   "72150211",
+   "72155011",
+   "72155021",
+   "72155311",
+   "72155321",
+   "75110101",
+   "76110101",
+   "79229901"
+  ]
+ },
+ "43_account": {
+  "codes": 16,
+  "without_description": []
+ },
+ "43_expenditure": {
+  "codes": 260,
+  "without_description": []
+ },
+ "43_revenue": {
+  "codes": 185,
+  "without_description": [
+   "72150211",
+   "72155011",
+   "72155021",
+   "72155311",
+   "72155321",
+   "72155331",
+   "72160311",
+   "72169911",
+   "73110201",
+   "76315001",
+   "79219901",
+   "79229901",
+   "79990101"
+  ]
+ }
+}
