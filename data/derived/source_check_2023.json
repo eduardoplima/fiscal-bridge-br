@@ -1,0 +1,478 @@
+{
+ "year": 2023,
+ "coverage": {
+  "11": {
+   "msc_months": 12,
+   "msc_closing": true,
+   "rreo_periods": 6,
+   "rreo_p6_status": "HO",
+   "api_msc_dec": true,
+   "api_msc_closing": true,
+   "rreo_primary_with_rpps": 901448656.18
+  },
+  "12": {
+   "msc_months": 12,
+   "msc_closing": true,
+   "rreo_periods": 6,
+   "rreo_p6_status": "RE",
+   "api_msc_dec": true,
+   "api_msc_closing": true,
+   "rreo_primary_with_rpps": 419049037.46
+  },
+  "13": {
+   "msc_months": 12,
+   "msc_closing": true,
+   "rreo_periods": 6,
+   "rreo_p6_status": "RE",
+   "api_msc_dec": true,
+   "api_msc_closing": true,
+   "rreo_primary_with_rpps": -734549108.7
+  },
+  "14": {
+   "msc_months": 12,
+   "msc_closing": true,
+   "rreo_periods": 6,
+   "rreo_p6_status": "RE",
+   "api_msc_dec": true,
+   "api_msc_closing": true,
+   "rreo_primary_with_rpps": 269063901.25
+  },
+  "15": {
+   "msc_months": 12,
+   "msc_closing": true,
+   "rreo_periods": 6,
+   "rreo_p6_status": "RE",
+   "api_msc_dec": true,
+   "api_msc_closing": true,
+   "rreo_primary_with_rpps": -2796719684.36
+  },
+  "16": {
+   "msc_months": 12,
+   "msc_closing": true,
+   "rreo_periods": 6,
+   "rreo_p6_status": "RE",
+   "api_msc_dec": true,
+   "api_msc_closing": true,
+   "rreo_primary_with_rpps": 733221042.64
+  },
+  "17": {
+   "msc_months": 12,
+   "msc_closing": true,
+   "rreo_periods": 6,
+   "rreo_p6_status": "RE",
+   "api_msc_dec": true,
+   "api_msc_closing": true,
+   "rreo_primary_with_rpps": 117701666.14
+  },
+  "21": {
+   "msc_months": 12,
+   "msc_closing": true,
+   "rreo_periods": 6,
+   "rreo_p6_status": "RE",
+   "api_msc_dec": true,
+   "api_msc_closing": true,
+   "rreo_primary_with_rpps": 1182751651.53
+  },
+  "22": {
+   "msc_months": 12,
+   "msc_closing": true,
+   "rreo_periods": 6,
+   "rreo_p6_status": "HO",
+   "api_msc_dec": true,
+   "api_msc_closing": true,
+   "rreo_primary_with_rpps": -78795008.98
+  },
+  "23": {
+   "msc_months": 12,
+   "msc_closing": true,
+   "rreo_periods": 6,
+   "rreo_p6_status": "RE",
+   "api_msc_dec": true,
+   "api_msc_closing": true,
+   "rreo_primary_with_rpps": 451254747.98
+  },
+  "24": {
+   "msc_months": 12,
+   "msc_closing": true,
+   "rreo_periods": 6,
+   "rreo_p6_status": "RE",
+   "api_msc_dec": true,
+   "api_msc_closing": true,
+   "rreo_primary_with_rpps": 710502659.91
+  },
+  "25": {
+   "msc_months": 12,
+   "msc_closing": true,
+   "rreo_periods": 6,
+   "rreo_p6_status": "HO",
+   "api_msc_dec": true,
+   "api_msc_closing": true,
+   "rreo_primary_with_rpps": 284516310.88
+  },
+  "26": {
+   "msc_months": 12,
+   "msc_closing": true,
+   "rreo_periods": 6,
+   "rreo_p6_status": "HO",
+   "api_msc_dec": true,
+   "api_msc_closing": true,
+   "rreo_primary_with_rpps": 1470780318.25
+  },
+  "27": {
+   "msc_months": 12,
+   "msc_closing": true,
+   "rreo_periods": 6,
+   "rreo_p6_status": "HO",
+   "api_msc_dec": true,
+   "api_msc_closing": true,
+   "rreo_primary_with_rpps": -173995670.22
+  },
+  "28": {
+   "msc_months": 12,
+   "msc_closing": true,
+   "rreo_periods": 6,
+   "rreo_p6_status": "HO",
+   "api_msc_dec": true,
+   "api_msc_closing": true,
+   "rreo_primary_with_rpps": 1053386469.11
+  },
+  "29": {
+   "msc_months": 12,
+   "msc_closing": true,
+   "rreo_periods": 6,
+   "rreo_p6_status": "RE",
+   "api_msc_dec": true,
+   "api_msc_closing": true,
+   "rreo_primary_with_rpps": -1107853563.9
+  },
+  "31": {
+   "msc_months": 12,
+   "msc_closing": true,
+   "rreo_periods": 6,
+   "rreo_p6_status": "HO",
+   "api_msc_dec": true,
+   "api_msc_closing": true,
+   "rreo_primary_with_rpps": 3112947942.28
+  },
+  "32": {
+   "msc_months": 12,
+   "msc_closing": true,
+   "rreo_periods": 6,
+   "rreo_p6_status": "RE",
+   "api_msc_dec": true,
+   "api_msc_closing": true,
+   "rreo_primary_with_rpps": -467874911.34
+  },
+  "33": {
+   "msc_months": 12,
+   "msc_closing": true,
+   "rreo_periods": 6,
+   "rreo_p6_status": "RE",
+   "api_msc_dec": true,
+   "api_msc_closing": true,
+   "rreo_primary_with_rpps": 1739828418.36
+  },
+  "35": {
+   "msc_months": 12,
+   "msc_closing": true,
+   "rreo_periods": 6,
+   "rreo_p6_status": "RE",
+   "api_msc_dec": true,
+   "api_msc_closing": true,
+   "rreo_primary_with_rpps": 5467854379.32
+  },
+  "41": {
+   "msc_months": 12,
+   "msc_closing": true,
+   "rreo_periods": 6,
+   "rreo_p6_status": "HO",
+   "api_msc_dec": true,
+   "api_msc_closing": true,
+   "rreo_primary_with_rpps": 570049408.21
+  },
+  "42": {
+   "msc_months": 12,
+   "msc_closing": true,
+   "rreo_periods": 6,
+   "rreo_p6_status": "HO",
+   "api_msc_dec": true,
+   "api_msc_closing": true,
+   "rreo_primary_with_rpps": 2920693483.48
+  },
+  "43": {
+   "msc_months": 12,
+   "msc_closing": true,
+   "rreo_periods": 6,
+   "rreo_p6_status": "HO",
+   "api_msc_dec": true,
+   "api_msc_closing": true,
+   "rreo_primary_with_rpps": 3009619954.73
+  },
+  "50": {
+   "msc_months": 12,
+   "msc_closing": true,
+   "rreo_periods": 6,
+   "rreo_p6_status": "RE",
+   "api_msc_dec": true,
+   "api_msc_closing": true,
+   "rreo_primary_with_rpps": 238961772.16
+  },
+  "51": {
+   "msc_months": 12,
+   "msc_closing": true,
+   "rreo_periods": 6,
+   "rreo_p6_status": "RE",
+   "api_msc_dec": true,
+   "api_msc_closing": true,
+   "rreo_primary_with_rpps": -1440395106.19
+  },
+  "52": {
+   "msc_months": 12,
+   "msc_closing": true,
+   "rreo_periods": 6,
+   "rreo_p6_status": "HO",
+   "api_msc_dec": true,
+   "api_msc_closing": true,
+   "rreo_primary_with_rpps": 1828320973.18
+  },
+  "53": {
+   "msc_months": 12,
+   "msc_closing": true,
+   "rreo_periods": 6,
+   "rreo_p6_status": "RE",
+   "api_msc_dec": true,
+   "api_msc_closing": true,
+   "rreo_primary_with_rpps": 2559087537.54
+  }
+ },
+ "reproduction": {
+  "24": {
+   "rreo": {
+    "revenue": 19731279461.2,
+    "paid": 17775129991.94,
+    "rpp_paid": 959870518.31,
+    "rpnp_paid": 285776291.04,
+    "balance": 710502659.91
+   },
+   "MSCC": {
+    "rows": 10379,
+    "duplicate_rows": 0,
+    "non_null": {
+     "tipo_matriz": 10379,
+     "cod_ibge": 10379,
+     "classe_conta": 10379,
+     "conta_contabil": 10379,
+     "poder_orgao": 10379,
+     "ano_fonte_recursos": 10344,
+     "fonte_recursos": 10344,
+     "funcao": 9616,
+     "subfuncao": 9616,
+     "exercicio": 10379,
+     "mes_referencia": 10379,
+     "educacao_saude": 0,
+     "data_referencia": 10379,
+     "entrada_msc": 10379,
+     "natureza_despesa": 9616,
+     "ano_inscricao": 2535,
+     "natureza_receita": 628,
+     "valor": 10379,
+     "natureza_conta": 10379,
+     "tipo_valor": 10379,
+     "complemento_fonte": 1348
+    },
+    "branches": {
+     "10111": 8778,
+     "10112": 359,
+     "20211": 229,
+     "20212": 175,
+     "30390": 319,
+     "50511": 343,
+     "60611": 176
+    },
+    "msc": {
+     "revenue": 19731279461.2,
+     "paid": 17775129991.94,
+     "rpp_paid": 943918698.56,
+     "rpnp_paid": 252686530.8,
+     "intra_revenue": 2348048136.05,
+     "intra_expenditure": 2352259922.43,
+     "balance": 759544239.9
+    },
+    "difference": {
+     "revenue": 0.0,
+     "paid": 0.0,
+     "rpp_paid": -15951819.75,
+     "rpnp_paid": -33089760.24,
+     "balance": 49041579.99
+    }
+   },
+   "MSCE": {
+    "rows": 8394,
+    "duplicate_rows": 0,
+    "non_null": {
+     "tipo_matriz": 8394,
+     "cod_ibge": 8394,
+     "classe_conta": 8394,
+     "conta_contabil": 8394,
+     "poder_orgao": 8394,
+     "ano_fonte_recursos": 8359,
+     "fonte_recursos": 8359,
+     "funcao": 7631,
+     "subfuncao": 7631,
+     "exercicio": 8394,
+     "mes_referencia": 8394,
+     "educacao_saude": 0,
+     "data_referencia": 8394,
+     "entrada_msc": 8394,
+     "natureza_despesa": 7631,
+     "ano_inscricao": 557,
+     "natureza_receita": 628,
+     "valor": 8394,
+     "natureza_conta": 8394,
+     "tipo_valor": 8394,
+     "complemento_fonte": 1036
+    },
+    "branches": {
+     "10111": 6956,
+     "10112": 313,
+     "20211": 227,
+     "20212": 148,
+     "30390": 319,
+     "50511": 277,
+     "60611": 154
+    },
+    "msc": {
+     "revenue": 19731279461.2,
+     "paid": 17775129991.94,
+     "rpp_paid": 0.0,
+     "rpnp_paid": 0.0,
+     "intra_revenue": 2348048136.05,
+     "intra_expenditure": 2153254025.18,
+     "balance": 1956149469.26
+    },
+    "difference": {
+     "revenue": 0.0,
+     "paid": 0.0,
+     "rpp_paid": -959870518.31,
+     "rpnp_paid": -285776291.04,
+     "balance": 1245646809.35
+    }
+   }
+  },
+  "43": {
+   "rreo": {
+    "revenue": 75931085570.39,
+    "paid": 70199013588.75,
+    "rpp_paid": 851145272.28,
+    "rpnp_paid": 1871306754.63,
+    "balance": 3009619954.73
+   },
+   "MSCC": {
+    "rows": 18703,
+    "duplicate_rows": 0,
+    "non_null": {
+     "tipo_matriz": 18703,
+     "cod_ibge": 18703,
+     "classe_conta": 18703,
+     "conta_contabil": 18703,
+     "poder_orgao": 18703,
+     "ano_fonte_recursos": 18703,
+     "fonte_recursos": 18703,
+     "funcao": 17656,
+     "subfuncao": 17656,
+     "exercicio": 18703,
+     "mes_referencia": 18703,
+     "educacao_saude": 0,
+     "data_referencia": 18703,
+     "entrada_msc": 18703,
+     "natureza_despesa": 17656,
+     "ano_inscricao": 4526,
+     "natureza_receita": 1047,
+     "valor": 18703,
+     "natureza_conta": 18703,
+     "tipo_valor": 18703,
+     "complemento_fonte": 1731
+    },
+    "branches": {
+     "10111": 15123,
+     "10112": 487,
+     "20211": 456,
+     "20212": 458,
+     "30390": 863,
+     "50511": 567,
+     "60611": 450,
+     "30391": 299
+    },
+    "msc": {
+     "revenue": 75931085570.39,
+     "paid": 70199013588.75,
+     "rpp_paid": 824393506.52,
+     "rpnp_paid": 1898058520.39,
+     "intra_revenue": 17070763695.07,
+     "intra_expenditure": 17071014206.1,
+     "balance": 3009619954.73
+    },
+    "difference": {
+     "revenue": 0.0,
+     "paid": 0.0,
+     "rpp_paid": -26751765.76,
+     "rpnp_paid": 26751765.76,
+     "balance": 0.0
+    }
+   },
+   "MSCE": {
+    "rows": 4066,
+    "duplicate_rows": 0,
+    "non_null": {
+     "tipo_matriz": 4066,
+     "cod_ibge": 4066,
+     "classe_conta": 4066,
+     "conta_contabil": 4066,
+     "poder_orgao": 4066,
+     "ano_fonte_recursos": 4066,
+     "fonte_recursos": 4066,
+     "funcao": 4066,
+     "subfuncao": 4066,
+     "exercicio": 4066,
+     "mes_referencia": 4066,
+     "educacao_saude": 0,
+     "data_referencia": 4066,
+     "entrada_msc": 4066,
+     "natureza_despesa": 4066,
+     "ano_inscricao": 4034,
+     "natureza_receita": 0,
+     "valor": 4066,
+     "natureza_conta": 4066,
+     "tipo_valor": 4066,
+     "complemento_fonte": 263
+    },
+    "branches": {
+     "20212": 111,
+     "30390": 206,
+     "10111": 3299,
+     "20211": 73,
+     "30391": 89,
+     "50511": 126,
+     "60611": 106,
+     "10112": 56
+    },
+    "msc": {
+     "revenue": 0.0,
+     "paid": 0.0,
+     "rpp_paid": 0.0,
+     "rpnp_paid": 0.0,
+     "intra_revenue": 0.0,
+     "intra_expenditure": 0.0,
+     "balance": 0.0
+    },
+    "difference": {
+     "revenue": -75931085570.39,
+     "paid": -70199013588.75,
+     "rpp_paid": -851145272.28,
+     "rpnp_paid": -1871306754.63,
+     "balance": -3009619954.73
+    }
+   }
+  }
+ }
+}
