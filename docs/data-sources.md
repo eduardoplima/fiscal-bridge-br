@@ -90,3 +90,23 @@ Results by unit and year: `data/derived/paid_expenditure_check.csv`. Raw files: 
 - Federal District (53), 2021-2022: the item was not found under the code used for the states, so not compared.
 - Revenue codes also change: the 2021 mapping uses different codes from 2022 onwards.
 - Delivery log: all 27 units delivered 12 monthly matrices in each year from 2018 to 2025; almost none before.
+
+## Annex 6 rules for 2024 and 2025, and context data
+
+Checked on 2026-12-23. Files, URLs and hashes: `data/derived/sources.csv`.
+
+- **2024:** MDF 14th edition, mappings of 2024-11-06 ("MSC 2024"). The Treasury replaced this file on its current
+  page; the link came from an archived copy of the Siconfi MSC page (web.archive.org, 2025-05-28), listed there
+  under "Exercício 2024", and the file was downloaded from the Treasury itself.
+- **2025:** MDF 14th edition, mappings of 2026-01-12 ("MSC 2025"), the last version for that year.
+- Differences seen by comparing the state sheets. Read only; not yet implemented or tested:
+  - 2023 to 2024: mostly wording. Debt amortisation (46) was added to the list of non-primary capital expenditure
+    with RPPS sources.
+  - 2024 to 2025: revenue 1.9.2.2.14.2.0 (and 7.9.2.2.14.2.0) moves from primary to financial revenue, and
+    transfers (1.7, 7.7) are added to primary current revenue with RPPS sources. Other changes concern net debt.
+- **State GDP:** IBGE, Contas Regionais 2024, table 1, current prices. 2021-2024 only; 2025 is not published.
+- **Population:** IBGE projections, 2024 revision, because the yearly estimates have no 2022 or 2023 and their 2021
+  value predates the 2022 census.
+- Both are in `data/derived/state_context.csv`, built by `scripts/build_context.py`.
+- In collection from the Siconfi API: MSC classes 1-5, 7 and 8 (December), RGF Annex 2 (consolidated debt) and
+  MSC class 6 for January to November. See `scripts/collect.py`.
