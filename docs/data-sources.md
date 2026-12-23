@@ -107,6 +107,20 @@ Checked on 2026-12-23. Files, URLs and hashes: `data/derived/sources.csv`.
 - **State GDP:** IBGE, Contas Regionais 2024, table 1, current prices. 2021-2024 only; 2025 is not published.
 - **Population:** IBGE projections, 2024 revision, because the yearly estimates have no 2022 or 2023 and their 2021
   value predates the 2022 census.
-- Both are in `data/derived/state_context.csv`, built by `scripts/build_context.py`.
-- In collection from the Siconfi API: MSC classes 1-5, 7 and 8 (December), RGF Annex 2 (consolidated debt) and
-  MSC class 6 for January to November. See `scripts/collect.py`.
+- **Debt and net current revenue:** RGF Annex 2, executive branch, end of the 3rd four-month period; all 27 units in
+  the five years.
+- All are in `data/derived/state_context.csv`, built by `scripts/build_context.py`.
+
+## Other MSC classes and months
+
+Collected and checked on 2026-12-23 with `scripts/collect.py`, `scripts/build_interim_extra.py` and
+`scripts/check_extra.py`. All with ending balance.
+
+- December, classes 1-5, 7 and 8: every class has data for the 27 units in the five years.
+- Class 6, January to November: all 27 units in the 55 months.
+- No entry number (`entrada_msc`) repeats within a unit and month, so paging created no duplicates. Several entries
+  can share all codes; they are distinct records in the source and must be summed, not removed.
+- **Double entry, December** (`data/derived/double_entry_check.csv`): debits equal credits in all units and class
+  groups (1-4, 5-6, 7-8) in 2023, 2024 and 2025. In 2021 and 2022 some do not balance: Ceará (23) and Roraima (14)
+  in both years, and Rio Grande do Sul (43) in 2021, asset classes only. Causes not investigated.
+- Not checked: whether January to November balance, since class 5 was not collected for those months.
