@@ -1,8 +1,20 @@
 # Decisions
 
+## 2026-12-23: reconciliation as the core, no determinants, period 2023-2025
+
+Decided by Eduardo. Replaces the paper period (2021-2025) of the decision below.
+
+- Core question: how far the primary balance of the states differs between the RREO and GFSM 2014, what explains
+  the gap, and whether it changes the fiscal diagnosis (sign and ranking).
+- The determinants of the primary balance leave the paper and stay as future research. Three to five years give
+  a fixed-effects panel little variation within each state, and state GDP for 2025 is not published.
+- Pilot and paper: 2023-2025, at most 81 unit-year observations (27 x 3). Without the panel there is no need for
+  2021 and 2022, whose Annex 6 follows other rules and whose MSC has more failures. Those data are kept.
+- The dissertation remains motivation; its model is not re-estimated.
+
 ## 2026-12-22: period 2023-2025 for the pilot, 2021-2025 for the paper
 
-Decided by Eduardo. Replaces the one-year pilot first planned, and an earlier choice of 2021-2025 for both.
+Paper period superseded on 2026-12-23. Decided by Eduardo. Replaces the one-year pilot first planned, and an earlier choice of 2021-2025 for both.
 
 - Pilot: at most 81 unit-year observations (27 x 3). Annex 6 has one set of rules in these years and the MSC
   matches the RREO in more units. The pilot does not estimate determinants.
@@ -18,8 +30,8 @@ Decided by Eduardo. Replaces the one-year pilot first planned, and an earlier ch
 ## Open
 
 - Unit of classification: revenue and expenditure nature is recommended.
-- Published balance to compare: with or without RPPS. Only one balance exists in 2021-2022.
-- Which single rule to use when recomputing the RREO balance for 2021-2025.
+- Published balance to compare: with or without RPPS.
+- Whether to recompute the RREO balance under one rule: the Annex 6 rules also changed in 2024 and 2025.
 - Units that publish paid expenditure without intra-budgetary amounts after 2022: Rio de Janeiro 2023 and 2024,
   Amapá 2024.
 - Elimination of intra-budgetary flows in the GFS measure.

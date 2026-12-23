@@ -12,7 +12,11 @@ accounts (PCASP/Siconfi) to Government Finance Statistics (GFSM 2014).
 2. How far does a GFS-based primary balance differ from the one Brazilian states
    report under the Fiscal Responsibility Law (LRF), and which categories explain
    the gap?
-3. Do the determinants of the primary balance change with the measure used?
+3. Does the change of measure alter the fiscal diagnosis of the states: the sign of
+   the balance (surplus or deficit) and their ranking?
+
+The second question is the core of the paper. The first is its method, and the third
+its consequence.
 
 ## Approach
 
@@ -22,15 +26,18 @@ accounts (PCASP/Siconfi) to Government Finance Statistics (GFSM 2014).
    embeddings, a fine-tuned Portuguese BERT and an LLM.
 3. **Validate** against a manually annotated sample, reporting per-category
    metrics, inter-annotator agreement and value-weighted error.
-4. **Reconcile** the GFS-based and reported primary balances by state and year.
-5. **Estimate** panel models with both measures over the same period, propagating
-   classification error to the coefficients.
+4. **Reconcile** the GFS-based and reported primary balances by state and year,
+   separating the gap by cause: classification, perimeter, intra-government flows and
+   accounting basis.
+5. **Compare** the diagnosis under both measures: changes of sign and of ranking, with
+   the classification error carried into the balances.
 
 ## Scope
 
 - **Units:** the 26 Brazilian states and the Federal District
-- **Period:** from 2019, subject to MSC availability and completeness
-- **Out of scope:** municipalities and the estimation of GDP
+- **Period:** 2023 to 2025
+- **Out of scope:** municipalities, the determinants of the primary balance (left for
+  future research) and the estimation of GDP
 
 ## Data sources
 
@@ -39,7 +46,7 @@ accounts (PCASP/Siconfi) to Government Finance Statistics (GFSM 2014).
 | [Siconfi](https://siconfi.tesouro.gov.br) (National Treasury) | MSC and RREO |
 | [Manual de Estatísticas Fiscais](https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/28680_1720938/Manual_Estatisticas_Fiscais.pdf) (National Treasury) | Example account-to-GFS mappings (Annex 3) |
 | GFSM 2014 (IMF) | Target classification |
-| IBGE and Atlas Brasil | Panel covariates |
+| IBGE | State GDP and population, as context |
 
 ## Reproducibility
 
