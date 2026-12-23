@@ -1,0 +1,108 @@
+table_group,field,description_pt,source
+msc,tipo_matriz,Tipo de matriz enviada ao Siconfi: mensal ou agregada (MSCC) ou de encerramento do exercício (MSCE).,"Siconfi API specification 1.1.0, MSC parameters"
+msc,cod_ibge,Código IBGE do ente.,"Siconfi API specification 1.1.0, MSC parameters"
+msc,classe_conta,Classe da conta contábil no PCASP (primeiro dígito da conta).,"Siconfi API specification 1.1.0, MSC parameters"
+msc,conta_contabil,"Conta contábil do PCASP Estendido, último nível, 9 dígitos.","MSC layout 2025 (Portaria STN 642/2019, Annex II), sheet 'Observações'"
+msc,poder_orgao,"Poder ou órgão (PO), 5 dígitos: poderes e órgãos do art. 20 da LRF.","MSC layout 2025 (Portaria STN 642/2019, Annex II), sheet 'Informações Complementares'"
+msc,financeiro_permanente,"Atributo do superávit financeiro (FP): 1 = financeiro, 2 = permanente.","MSC layout 2025 (Portaria STN 642/2019, Annex II), sheet 'Informações Complementares'"
+msc,divida_consolidada,Dívida consolidada (DC): 1 = não compõe a dívida consolidada.,"MSC layout 2025 (Portaria STN 642/2019, Annex II), sheet 'Informações Complementares'"
+msc,ano_fonte_recursos,"Primeiro dígito da fonte de recursos (FR): 1 = exercício atual, 2 = exercício anterior, 9 = recursos condicionados.","MSC layout 2025 (Portaria STN 642/2019, Annex II), sheet 'Informações Complementares'"
+msc,fonte_recursos,"Fonte ou destinação de recursos (FR), conforme a Portaria Conjunta STN/SOF 20/2021 e a Portaria STN 710/2021. Nos dados vem o código inteiro: 4 dígitos desde 2022, com o primeiro igual a ano_fonte_recursos; quase sempre 8 dígitos em 2021.","MSC layout 2025 (Portaria STN 642/2019, Annex II), sheet 'Informações Complementares'"
+msc,complemento_fonte,"Código de acompanhamento da execução orçamentária (CO), 4 dígitos: complementa a fonte de recursos. Não consta na especificação da API.","MSC layout 2025 (Portaria STN 642/2019, Annex II), sheet 'Informações Complementares'"
+msc,funcao,"Função (2 dígitos) da classificação funcional (FS), Portaria MOG 42/1999.","MSC layout 2025 (Portaria STN 642/2019, Annex II), sheet 'Informações Complementares'"
+msc,subfuncao,"Subfunção (3 dígitos) da classificação funcional (FS), Portaria MOG 42/1999.","MSC layout 2025 (Portaria STN 642/2019, Annex II), sheet 'Informações Complementares'"
+msc,natureza_despesa,"Natureza da despesa (ND), 8 dígitos, Portaria STN/SOF 163. Unidade de classificação do artigo.","MSC layout 2025 (Portaria STN 642/2019, Annex II), sheet 'Informações Complementares'"
+msc,natureza_receita,"Natureza da receita (NR), 8 dígitos, Portaria STN/SOF 163. Unidade de classificação do artigo.","MSC layout 2025 (Portaria STN 642/2019, Annex II), sheet 'Informações Complementares'"
+msc,ano_inscricao,Ano de inscrição de restos a pagar (AI).,"MSC layout 2025 (Portaria STN 642/2019, Annex II), sheet 'Informações Complementares'"
+msc,exercicio,Exercício de referência da matriz.,"Siconfi API specification 1.1.0, MSC parameters"
+msc,mes_referencia,Mês de referência da matriz.,"Siconfi API specification 1.1.0, MSC parameters"
+msc,valor,"Valor monetário em R$ 1,00. Se é débito ou crédito vem de natureza_conta. Há valores negativos só em 2021.","MSC layout 2025 (Portaria STN 642/2019, Annex II), sheet 'Observações'"
+msc,natureza_conta,"Natureza do saldo contábil: D = devedor, C = credor.","MSC layout 2025 (Portaria STN 642/2019, Annex II), sheet 'Observações'"
+msc,tipo_valor,"Tipo do valor: beginning_balance (saldo inicial), ending_balance (saldo final) ou period_change (movimento). Só o saldo final foi coletado.","MSC layout 2025 (Portaria STN 642/2019, Annex II), sheet 'Observações'"
+msc,educacao_saude,"Sem descrição oficial encontrada. Preenchido só em 2021, em parte das unidades.",
+msc,data_referencia,,
+msc,entrada_msc,,
+msc,uf,"Código IBGE da unidade, igual a cod_ibge. Vem do nome da pasta do arquivo.",scripts/build_interim.py
+msc,year,Exercício. Vem do nome da pasta do arquivo.,scripts/build_interim.py
+rreo6,exercicio,Ano de referência dos dados.,"Siconfi API specification 1.1.0, definition RREO"
+rreo6,periodicidade,Periodicidade dos dados: sempre B = bimestral.,"Siconfi API specification 1.1.0, definition RREO"
+rreo6,instituicao,Órgão responsável pelo envio e publicação dos dados.,"Siconfi API specification 1.1.0, definition RREO"
+rreo6,cod_ibge,Código IBGE do ente ao qual pertence a instituição.,"Siconfi API specification 1.1.0, definition RREO"
+rreo6,uf,Sigla da unidade da federação.,"Siconfi API specification 1.1.0, definition RREO"
+rreo6,populacao,Estimativa da quantidade de habitantes no exercício de referência.,"Siconfi API specification 1.1.0, definition RREO"
+rreo6,anexo,Anexo do demonstrativo.,"Siconfi API specification 1.1.0, definition RREO"
+rreo6,esfera,"Esfera de governo: U = União, E = estados (inclusive DF), M = municípios.","Siconfi API specification 1.1.0, definition Anexos"
+rreo6,rotulo,"Identificador da tabela de dados do anexo, quando há mais de uma.","Siconfi API specification 1.1.0, definition RREO"
+rreo6,coluna,Coluna do quadro a que se refere o valor.,"Siconfi API specification 1.1.0, definition RREO"
+rreo6,cod_conta,Código textual da linha do quadro. Distingue linhas diferentes com o mesmo rótulo.,"Siconfi API specification 1.1.0, definition RREO"
+rreo6,conta,Rótulo da linha do quadro a que se refere o valor.,"Siconfi API specification 1.1.0, definition RREO"
+rreo6,valor,Valor monetário de referência.,"Siconfi API specification 1.1.0, definition RREO"
+rreo6,demonstrativo,Tipo de relatório entregue.,"Siconfi API specification 1.1.0, definition RREO"
+rreo6,periodo,Bimestre de referência dos dados.,"Siconfi API specification 1.1.0, definition RREO"
+rgf2,exercicio,Ano de referência dos dados.,"Siconfi API specification 1.1.0, definition RGF"
+rgf2,periodicidade,Periodicidade dos dados: Q = quadrimestral ou S = semestral.,"Siconfi API specification 1.1.0, definition RGF"
+rgf2,instituicao,Órgão responsável pelo envio e publicação dos dados.,"Siconfi API specification 1.1.0, definition RGF"
+rgf2,cod_ibge,Código IBGE do ente ao qual pertence a instituição.,"Siconfi API specification 1.1.0, definition RGF"
+rgf2,uf,Sigla da unidade da federação.,"Siconfi API specification 1.1.0, definition RGF"
+rgf2,populacao,Estimativa da quantidade de habitantes no exercício de referência.,"Siconfi API specification 1.1.0, definition RGF"
+rgf2,anexo,Anexo do demonstrativo.,"Siconfi API specification 1.1.0, definition RGF"
+rgf2,esfera,"Esfera de governo: U = União, E = estados (inclusive DF), M = municípios.","Siconfi API specification 1.1.0, definition Anexos"
+rgf2,rotulo,"Identificador da tabela de dados do anexo, quando há mais de uma.","Siconfi API specification 1.1.0, definition RGF"
+rgf2,coluna,Coluna do quadro a que se refere o valor.,"Siconfi API specification 1.1.0, definition RGF"
+rgf2,cod_conta,Código textual da linha do quadro. Distingue linhas diferentes com o mesmo rótulo.,"Siconfi API specification 1.1.0, definition RGF"
+rgf2,conta,Rótulo da linha do quadro a que se refere o valor.,"Siconfi API specification 1.1.0, definition RGF"
+rgf2,valor,Valor monetário de referência.,"Siconfi API specification 1.1.0, definition RGF"
+rgf2,periodo,Quadrimestre ou semestre de referência dos dados.,"Siconfi API specification 1.1.0, definition RGF"
+rgf2,co_poder,"Poder ao qual pertence a instituição: E = executivo, L = legislativo etc.","Siconfi API specification 1.1.0, definition RGF"
+descriptions,year,Exercício do leiaute de onde veio a descrição.,scripts/build_interim.py
+descriptions,type,"Tabela de origem: account (conta), revenue (natureza da receita) ou expenditure (natureza da despesa).",scripts/build_interim.py
+descriptions,code,Código da conta ou da natureza.,scripts/build_interim.py
+descriptions,description,"Título oficial do código naquele ano, copiado do leiaute da MSC.",scripts/build_interim.py
+manifest,file,"Arquivo bruto, a partir da pasta data/.",scripts/build_interim.py
+manifest,url,Endereço da consulta à API.,scripts/build_interim.py
+manifest,retrieved_at,"Data e hora da coleta, em UTC.",scripts/build_interim.py
+manifest,items,Número de registros devolvidos.,scripts/build_interim.py
+manifest,sha256_of_body,Código de verificação do conteúdo recebido.,scripts/build_interim.py
+nature_inventory,type,revenue (receita) ou expenditure (despesa).,scripts/build_inventory.py
+nature_inventory,code,"Natureza da receita ou da despesa, 8 dígitos.",scripts/build_inventory.py
+nature_inventory,description,Título oficial mais recente. Vazio quando o leiaute não traz o código.,scripts/build_inventory.py
+nature_inventory,titles,"Quantidade de títulos diferentes do código no período, sem contar maiúsculas e pontuação final.",scripts/build_inventory.py
+nature_inventory,intra,true quando a operação é intraorçamentária (receita 7 ou 8; despesa com modalidade 91).,scripts/build_inventory.py
+nature_inventory,years,Anos em que o código foi usado.,scripts/build_inventory.py
+nature_inventory,units,Número de unidades da federação que usaram o código.,scripts/build_inventory.py
+nature_inventory,value_brl,"Valor em caixa no período, em R$: receita arrecadada líquida; despesa paga mais restos a pagar pagos.",scripts/build_inventory.py
+rule_mapping,type,revenue (receita) ou expenditure (despesa).,scripts/map_rules.py
+rule_mapping,code,"Natureza da receita ou da despesa, 8 dígitos.",scripts/map_rules.py
+rule_mapping,description,Título oficial mais recente.,scripts/map_rules.py
+rule_mapping,value_brl,"Valor em caixa no período, em R$.",scripts/map_rules.py
+rule_mapping,gfs,"Categoria GFSM 2014 proposta pela regra. Hipótese, ainda não validada.",scripts/map_rules.py
+rule_mapping,alternative,"Outra categoria possível, quando há dúvida.",scripts/map_rules.py
+rule_mapping,open_question_affects,O que a dúvida muda: balance (o resultado primário) ou category (só a categoria).,scripts/map_rules.py
+rule_mapping,pattern,Regra aplicada: início do código; o ponto vale por qualquer dígito.,scripts/map_rules.py
+rule_mapping,source,Fonte da regra.,scripts/map_rules.py
+rule_mapping,note,Observação da regra.,scripts/map_rules.py
+generic_revenue_by_source,code,Natureza da receita de título genérico.,scripts/check_generic_revenue.py
+generic_revenue_by_source,source,"Fonte de recursos, 3 dígitos.",scripts/check_generic_revenue.py
+generic_revenue_by_source,uf,Código IBGE da unidade.,scripts/check_generic_revenue.py
+generic_revenue_by_source,year,Exercício.,scripts/check_generic_revenue.py
+generic_revenue_by_source,value_brl,"Valor arrecadado líquido, em R$.",scripts/check_generic_revenue.py
+paid_expenditure_check,year,Exercício.,scripts/check_years.py
+paid_expenditure_check,uf,Código IBGE da unidade.,scripts/check_years.py
+paid_expenditure_check,n_rows,"Linhas da MSC de dezembro, classe 6.",scripts/check_years.py
+paid_expenditure_check,rows_with_nd,Linhas com natureza da despesa preenchida.,scripts/check_years.py
+paid_expenditure_check,published,"Despesa primária paga publicada no RREO Anexo 6, em R$.",scripts/check_years.py
+paid_expenditure_check,diff_with_intra,"MSC menos RREO, com as despesas intraorçamentárias, em R$.",scripts/check_years.py
+paid_expenditure_check,diff_without_intra,"MSC menos RREO, sem as despesas intraorçamentárias, em R$.",scripts/check_years.py
+double_entry_check,year,Exercício.,scripts/check_extra.py
+double_entry_check,uf,Código IBGE da unidade.,scripts/check_extra.py
+double_entry_check,classes,"Grupo de classes contábeis: 1-4, 5-6 ou 7-8.",scripts/check_extra.py
+double_entry_check,debits,"Soma dos saldos devedores, em R$.",scripts/check_extra.py
+double_entry_check,debits_minus_credits,"Débitos menos créditos, em R$. Zero quando as partidas dobradas fecham.",scripts/check_extra.py
+state_context,uf,Código IBGE da unidade.,scripts/build_context.py
+state_context,name,Nome da unidade.,scripts/build_context.py
+state_context,year,Exercício.,scripts/build_context.py
+state_context,gdp_brl_million,"PIB a preços correntes, em R$ milhões. IBGE, Contas Regionais 2024. O de 2025 não foi publicado.",scripts/build_context.py
+state_context,population,"População. IBGE, projeções, revisão 2024.",scripts/build_context.py
+state_context,gross_debt_brl,"Dívida consolidada, em R$. RGF Anexo 2, Poder Executivo, 3º quadrimestre.",scripts/build_context.py
+state_context,net_debt_brl,"Dívida consolidada líquida, em R$. RGF Anexo 2, Poder Executivo, 3º quadrimestre.",scripts/build_context.py
+state_context,net_current_revenue_brl,"Receita corrente líquida, em R$. RGF Anexo 2, Poder Executivo, 3º quadrimestre.",scripts/build_context.py

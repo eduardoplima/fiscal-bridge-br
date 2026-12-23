@@ -1,0 +1,186 @@
+table,table_group,path,field,type,rows,empty,distinct_values,examples
+msc,msc,interim/msc/*/*/*.parquet,tipo_matriz,VARCHAR,2916678,0,1,MSCC
+msc,msc,interim/msc/*/*/*.parquet,cod_ibge,BIGINT,2916678,0,27,32 | 35 | 41
+msc,msc,interim/msc/*/*/*.parquet,classe_conta,BIGINT,2916678,0,1,6
+msc,msc,interim/msc/*/*/*.parquet,conta_contabil,VARCHAR,2916678,0,54,622130400 | 622110000 | 622130300
+msc,msc,interim/msc/*/*/*.parquet,poder_orgao,VARCHAR,2916678,0,16,10111 | 10121 | 30390
+msc,msc,interim/msc/*/*/*.parquet,ano_fonte_recursos,VARCHAR,2916678,83763,4,1 | 2 | 9
+msc,msc,interim/msc/*/*/*.parquet,fonte_recursos,VARCHAR,2916678,83763,294,1500 | 10010000 | 1501
+msc,msc,interim/msc/*/*/*.parquet,funcao,VARCHAR,2916678,210881,28,10 | 12 | 06
+msc,msc,interim/msc/*/*/*.parquet,subfuncao,VARCHAR,2916678,210881,113,122 | 302 | 126
+msc,msc,interim/msc/*/*/*.parquet,exercicio,BIGINT,2916678,0,5,2021 | 2025 | 2023
+msc,msc,interim/msc/*/*/*.parquet,mes_referencia,BIGINT,2916678,0,1,12
+msc,msc,interim/msc/*/*/*.parquet,educacao_saude,VARCHAR,2916678,2842499,2,1 | 2
+msc,msc,interim/msc/*/*/*.parquet,data_referencia,VARCHAR,2916678,0,5,2021-12-31T00:00:00Z | 2025-12-31T00:00:00Z | 2023-12-31T00:00:00Z
+msc,msc,interim/msc/*/*/*.parquet,entrada_msc,BIGINT,2916678,0,257396,242 … 297239
+msc,msc,interim/msc/*/*/*.parquet,natureza_despesa,VARCHAR,2916678,208629,907,33903999 | 33903099 | 33903900
+msc,msc,interim/msc/*/*/*.parquet,ano_inscricao,BIGINT,2916678,2140683,28,2024 | 2022 | 2023
+msc,msc,interim/msc/*/*/*.parquet,natureza_receita,VARCHAR,2916678,2793402,1410,13210101 | 19229901 | 13210011
+msc,msc,interim/msc/*/*/*.parquet,valor,DOUBLE,2916678,0,1294641,-2896610707.03 … 735059873000.0
+msc,msc,interim/msc/*/*/*.parquet,natureza_conta,VARCHAR,2916678,0,2,C | D
+msc,msc,interim/msc/*/*/*.parquet,tipo_valor,VARCHAR,2916678,0,1,ending_balance
+msc,msc,interim/msc/*/*/*.parquet,complemento_fonte,VARCHAR,2916678,2621825,36,1001 | 1002 | 1070
+msc,msc,interim/msc/*/*/*.parquet,uf,BIGINT,2916678,0,27,32 | 35 | 41
+msc,msc,interim/msc/*/*/*.parquet,year,BIGINT,2916678,0,5,2021 | 2025 | 2023
+msc_months,msc,interim/msc_months/*/*.parquet,tipo_matriz,VARCHAR,22894275,0,1,MSCC
+msc_months,msc,interim/msc_months/*/*.parquet,cod_ibge,BIGINT,22894275,0,27,32 | 41 | 35
+msc_months,msc,interim/msc_months/*/*.parquet,classe_conta,BIGINT,22894275,0,1,6
+msc_months,msc,interim/msc_months/*/*.parquet,conta_contabil,VARCHAR,22894275,0,54,622110000 | 622130400 | 622130100
+msc_months,msc,interim/msc_months/*/*.parquet,poder_orgao,VARCHAR,22894275,0,16,10111 | 30390 | 10121
+msc_months,msc,interim/msc_months/*/*.parquet,ano_fonte_recursos,VARCHAR,22894275,897448,10,1 | 2 | 7
+msc_months,msc,interim/msc_months/*/*.parquet,fonte_recursos,VARCHAR,22894275,897448,362,1500 | 10010000 | 1501
+msc_months,msc,interim/msc_months/*/*.parquet,funcao,VARCHAR,22894275,1871355,28,12 | 10 | 06
+msc_months,msc,interim/msc_months/*/*.parquet,subfuncao,VARCHAR,22894275,1871355,113,122 | 302 | 126
+msc_months,msc,interim/msc_months/*/*.parquet,exercicio,BIGINT,22894275,0,5,2021 | 2025 | 2023
+msc_months,msc,interim/msc_months/*/*.parquet,mes_referencia,BIGINT,22894275,0,11,11 | 10 | 9
+msc_months,msc,interim/msc_months/*/*.parquet,educacao_saude,VARCHAR,22894275,22341929,2,1 | 2
+msc_months,msc,interim/msc_months/*/*.parquet,data_referencia,VARCHAR,22894275,0,55,2021-11-30T00:00:00Z | 2023-11-30T00:00:00Z | 2021-09-30T00:00:00Z
+msc_months,msc,interim/msc_months/*/*.parquet,entrada_msc,BIGINT,22894275,0,254222,1 … 271900
+msc_months,msc,interim/msc_months/*/*.parquet,natureza_despesa,VARCHAR,22894275,1852722,997,33903999 | 33903900 | 33903099
+msc_months,msc,interim/msc_months/*/*.parquet,ano_inscricao,BIGINT,22894275,16978681,27,2022 | 2023 | 2021
+msc_months,msc,interim/msc_months/*/*.parquet,natureza_receita,VARCHAR,22894275,21753556,1418,13210101 | 13210011 | 19229901
+msc_months,msc,interim/msc_months/*/*.parquet,valor,DOUBLE,22894275,0,7160917,-2227290979.08 … 1717995115001.0
+msc_months,msc,interim/msc_months/*/*.parquet,natureza_conta,VARCHAR,22894275,0,2,C | D
+msc_months,msc,interim/msc_months/*/*.parquet,tipo_valor,VARCHAR,22894275,0,1,ending_balance
+msc_months,msc,interim/msc_months/*/*.parquet,complemento_fonte,VARCHAR,22894275,20597690,33,1001 | 1002 | 1070
+msc_months,msc,interim/msc_months/*/*.parquet,year,BIGINT,22894275,0,5,2021 | 2025 | 2023
+msc_patrimonial,msc,interim/msc_classes/msc_patrimonial/*.parquet,tipo_matriz,VARCHAR,383318,0,1,MSCC
+msc_patrimonial,msc,interim/msc_classes/msc_patrimonial/*.parquet,cod_ibge,BIGINT,383318,0,27,12 | 52 | 28
+msc_patrimonial,msc,interim/msc_classes/msc_patrimonial/*.parquet,classe_conta,BIGINT,383318,0,4,3 | 1 | 2
+msc_patrimonial,msc,interim/msc_classes/msc_patrimonial/*.parquet,conta_contabil,VARCHAR,383318,0,2730,111111900 | 213110101 | 111115000
+msc_patrimonial,msc,interim/msc_classes/msc_patrimonial/*.parquet,poder_orgao,VARCHAR,383318,0,16,10111 | 10112 | 30390
+msc_patrimonial,msc,interim/msc_classes/msc_patrimonial/*.parquet,financeiro_permanente,VARCHAR,383318,176227,2,1 | 2
+msc_patrimonial,msc,interim/msc_classes/msc_patrimonial/*.parquet,ano_fonte_recursos,VARCHAR,383318,257485,4,1 | 2 | 9
+msc_patrimonial,msc,interim/msc_classes/msc_patrimonial/*.parquet,fonte_recursos,VARCHAR,383318,257485,295,1500 | 1501 | 1799
+msc_patrimonial,msc,interim/msc_classes/msc_patrimonial/*.parquet,exercicio,BIGINT,383318,0,5,2025 | 2024 | 2023
+msc_patrimonial,msc,interim/msc_classes/msc_patrimonial/*.parquet,mes_referencia,BIGINT,383318,0,1,12
+msc_patrimonial,msc,interim/msc_classes/msc_patrimonial/*.parquet,divida_consolidada,VARCHAR,383318,382457,1,1
+msc_patrimonial,msc,interim/msc_classes/msc_patrimonial/*.parquet,data_referencia,VARCHAR,383318,0,5,2025-12-31T00:00:00Z | 2024-12-31T00:00:00Z | 2023-12-31T00:00:00Z
+msc_patrimonial,msc,interim/msc_classes/msc_patrimonial/*.parquet,entrada_msc,BIGINT,383318,0,64031,1 … 264584
+msc_patrimonial,msc,interim/msc_classes/msc_patrimonial/*.parquet,valor,DOUBLE,383318,0,287603,-92647941372.26 … 3405986787814.36
+msc_patrimonial,msc,interim/msc_classes/msc_patrimonial/*.parquet,natureza_conta,VARCHAR,383318,0,2,D | C
+msc_patrimonial,msc,interim/msc_classes/msc_patrimonial/*.parquet,tipo_valor,VARCHAR,383318,0,1,ending_balance
+msc_patrimonial,msc,interim/msc_classes/msc_patrimonial/*.parquet,complemento_fonte,VARCHAR,383318,371537,29,1002 | 1001 | 3110
+msc_orcamentaria,msc,interim/msc_classes/msc_orcamentaria/*.parquet,tipo_matriz,VARCHAR,2108038,0,1,MSCC
+msc_orcamentaria,msc,interim/msc_classes/msc_orcamentaria/*.parquet,cod_ibge,BIGINT,2108038,0,27,52 | 29 | 32
+msc_orcamentaria,msc,interim/msc_classes/msc_orcamentaria/*.parquet,classe_conta,BIGINT,2108038,0,1,5
+msc_orcamentaria,msc,interim/msc_classes/msc_orcamentaria/*.parquet,conta_contabil,VARCHAR,2108038,0,65,522110100 | 522120100 | 522139900
+msc_orcamentaria,msc,interim/msc_classes/msc_orcamentaria/*.parquet,poder_orgao,VARCHAR,2108038,0,16,10111 | 30390 | 10121
+msc_orcamentaria,msc,interim/msc_classes/msc_orcamentaria/*.parquet,ano_fonte_recursos,VARCHAR,2108038,62013,4,1 | 2 | 9
+msc_orcamentaria,msc,interim/msc_classes/msc_orcamentaria/*.parquet,fonte_recursos,VARCHAR,2108038,62013,285,1500 | 10010000 | 1501
+msc_orcamentaria,msc,interim/msc_classes/msc_orcamentaria/*.parquet,funcao,VARCHAR,2108038,113997,28,12 | 10 | 04
+msc_orcamentaria,msc,interim/msc_classes/msc_orcamentaria/*.parquet,subfuncao,VARCHAR,2108038,113997,113,122 | 302 | 126
+msc_orcamentaria,msc,interim/msc_classes/msc_orcamentaria/*.parquet,exercicio,BIGINT,2108038,0,5,2025 | 2024 | 2023
+msc_orcamentaria,msc,interim/msc_classes/msc_orcamentaria/*.parquet,mes_referencia,BIGINT,2108038,0,1,12
+msc_orcamentaria,msc,interim/msc_classes/msc_orcamentaria/*.parquet,educacao_saude,VARCHAR,2108038,2060036,2,1 | 2
+msc_orcamentaria,msc,interim/msc_classes/msc_orcamentaria/*.parquet,data_referencia,VARCHAR,2108038,0,5,2025-12-31T00:00:00Z | 2024-12-31T00:00:00Z | 2023-12-31T00:00:00Z
+msc_orcamentaria,msc,interim/msc_classes/msc_orcamentaria/*.parquet,entrada_msc,BIGINT,2108038,0,180213,18 … 228375
+msc_orcamentaria,msc,interim/msc_classes/msc_orcamentaria/*.parquet,natureza_despesa,VARCHAR,2108038,112368,866,33903900 | 33903999 | 33903000
+msc_orcamentaria,msc,interim/msc_classes/msc_orcamentaria/*.parquet,ano_inscricao,BIGINT,2108038,1571350,28,2024 | 2023 | 2022
+msc_orcamentaria,msc,interim/msc_classes/msc_orcamentaria/*.parquet,natureza_receita,VARCHAR,2108038,2058437,1198,13210101 | 19229901 | 19999921
+msc_orcamentaria,msc,interim/msc_classes/msc_orcamentaria/*.parquet,valor,DOUBLE,2108038,0,865552,-670588178.0 … 735059873000.0
+msc_orcamentaria,msc,interim/msc_classes/msc_orcamentaria/*.parquet,natureza_conta,VARCHAR,2108038,0,2,D | C
+msc_orcamentaria,msc,interim/msc_classes/msc_orcamentaria/*.parquet,tipo_valor,VARCHAR,2108038,0,1,ending_balance
+msc_orcamentaria,msc,interim/msc_classes/msc_orcamentaria/*.parquet,complemento_fonte,VARCHAR,2108038,1906257,36,1001 | 1002 | 3110
+msc_controle,msc,interim/msc_classes/msc_controle/*.parquet,tipo_matriz,VARCHAR,152517,0,1,MSCC
+msc_controle,msc,interim/msc_classes/msc_controle/*.parquet,cod_ibge,BIGINT,152517,0,27,28 | 12 | 32
+msc_controle,msc,interim/msc_classes/msc_controle/*.parquet,classe_conta,BIGINT,152517,0,2,8 | 7
+msc_controle,msc,interim/msc_classes/msc_controle/*.parquet,conta_contabil,VARCHAR,152517,0,506,821110100 | 821120100 | 899000000
+msc_controle,msc,interim/msc_classes/msc_controle/*.parquet,poder_orgao,VARCHAR,152517,0,16,10111 | 10112 | 30390
+msc_controle,msc,interim/msc_classes/msc_controle/*.parquet,ano_fonte_recursos,VARCHAR,152517,47826,4,1 | 2 | 9
+msc_controle,msc,interim/msc_classes/msc_controle/*.parquet,fonte_recursos,VARCHAR,152517,47826,295,1500 | 1501 | 2500
+msc_controle,msc,interim/msc_classes/msc_controle/*.parquet,funcao,VARCHAR,152517,151871,5,04 | 10 | 28
+msc_controle,msc,interim/msc_classes/msc_controle/*.parquet,subfuncao,VARCHAR,152517,151871,13,122 | 846 | 123
+msc_controle,msc,interim/msc_classes/msc_controle/*.parquet,exercicio,BIGINT,152517,0,5,2025 | 2024 | 2023
+msc_controle,msc,interim/msc_classes/msc_controle/*.parquet,mes_referencia,BIGINT,152517,0,1,12
+msc_controle,msc,interim/msc_classes/msc_controle/*.parquet,educacao_saude,VARCHAR,152517,152515,1,2
+msc_controle,msc,interim/msc_classes/msc_controle/*.parquet,data_referencia,VARCHAR,152517,0,5,2025-12-31T00:00:00Z | 2024-12-31T00:00:00Z | 2023-12-31T00:00:00Z
+msc_controle,msc,interim/msc_classes/msc_controle/*.parquet,entrada_msc,BIGINT,152517,0,108742,173 … 317465
+msc_controle,msc,interim/msc_classes/msc_controle/*.parquet,natureza_despesa,VARCHAR,152517,151909,35,33939900 | 33903000 | 33710000
+msc_controle,msc,interim/msc_classes/msc_controle/*.parquet,ano_inscricao,BIGINT,152517,152517,0,
+msc_controle,msc,interim/msc_classes/msc_controle/*.parquet,valor,DOUBLE,152517,0,108433,-666816845.3 … 4251013400000.0
+msc_controle,msc,interim/msc_classes/msc_controle/*.parquet,natureza_conta,VARCHAR,152517,0,2,C | D
+msc_controle,msc,interim/msc_classes/msc_controle/*.parquet,tipo_valor,VARCHAR,152517,0,1,ending_balance
+msc_controle,msc,interim/msc_classes/msc_controle/*.parquet,complemento_fonte,VARCHAR,152517,141198,30,3110 | 3120 | 1001
+rreo6,rreo6,interim/rreo6.parquet,exercicio,BIGINT,26638,0,5,2023 | 2025 | 2024
+rreo6,rreo6,interim/rreo6.parquet,demonstrativo,VARCHAR,26638,0,1,RREO
+rreo6,rreo6,interim/rreo6.parquet,periodo,BIGINT,26638,0,1,6
+rreo6,rreo6,interim/rreo6.parquet,periodicidade,VARCHAR,26638,0,1,B
+rreo6,rreo6,interim/rreo6.parquet,instituicao,VARCHAR,26638,0,27,Governo do Estado do Mato Grosso | Governo do Estado de São Paulo | Governo do Estado do Rio Grande do Sul
+rreo6,rreo6,interim/rreo6.parquet,cod_ibge,BIGINT,26638,0,27,51 | 35 | 43
+rreo6,rreo6,interim/rreo6.parquet,uf,VARCHAR,26638,0,27,MT | SP | RS
+rreo6,rreo6,interim/rreo6.parquet,populacao,BIGINT,26638,0,81,631181 … 46649132
+rreo6,rreo6,interim/rreo6.parquet,anexo,VARCHAR,26638,0,1,RREO-Anexo 06
+rreo6,rreo6,interim/rreo6.parquet,esfera,VARCHAR,26638,0,1,E
+rreo6,rreo6,interim/rreo6.parquet,rotulo,VARCHAR,26638,0,1,Padrão
+rreo6,rreo6,interim/rreo6.parquet,coluna,VARCHAR,26638,0,30,RECEITAS REALIZADAS (a) | PREVISÃO ATUALIZADA | DOTAÇÃO ATUALIZADA
+rreo6,rreo6,interim/rreo6.parquet,cod_conta,VARCHAR,26638,0,124,RREO6Investimentos | RREO6OutrasDespesasCorrentes | RREO6TotalDespesaPrimaria
+rreo6,rreo6,interim/rreo6.parquet,conta,VARCHAR,26638,0,142,Outras Despesas Correntes | Pessoal e Encargos Sociais | Investimentos
+rreo6,rreo6,interim/rreo6.parquet,valor,DOUBLE,26638,0,21393,-29817470906.66 … 382603718968.85
+rgf2,rgf2,interim/rgf2.parquet,exercicio,BIGINT,15168,0,5,2023 | 2024 | 2025
+rgf2,rgf2,interim/rgf2.parquet,periodo,BIGINT,15168,0,1,3
+rgf2,rgf2,interim/rgf2.parquet,periodicidade,VARCHAR,15168,0,1,Q
+rgf2,rgf2,interim/rgf2.parquet,instituicao,VARCHAR,15168,0,27,Governo do Estado do Mato Grosso | Governo do Estado do Rio de Janeiro | Governo do Estado do Paraná
+rgf2,rgf2,interim/rgf2.parquet,cod_ibge,BIGINT,15168,0,27,51 | 33 | 41
+rgf2,rgf2,interim/rgf2.parquet,uf,VARCHAR,15168,0,27,MT | RJ | PR
+rgf2,rgf2,interim/rgf2.parquet,co_poder,VARCHAR,15168,0,1,E
+rgf2,rgf2,interim/rgf2.parquet,populacao,BIGINT,15168,0,81,631181 … 46649132
+rgf2,rgf2,interim/rgf2.parquet,anexo,VARCHAR,15168,0,1,RGF-Anexo 02
+rgf2,rgf2,interim/rgf2.parquet,esfera,VARCHAR,15168,0,1,E
+rgf2,rgf2,interim/rgf2.parquet,rotulo,VARCHAR,15168,0,1,Padrão
+rgf2,rgf2,interim/rgf2.parquet,coluna,VARCHAR,15168,0,16,Até o 1º Quadrimestre | Até o 3º Quadrimestre | Até o 2º Quadrimestre
+rgf2,rgf2,interim/rgf2.parquet,cod_conta,VARCHAR,15168,0,43,DisponibilidadeDeCaixaBrutaAnexo02 | DividaConsolidada | DividaConsolidadaLiquida
+rgf2,rgf2,interim/rgf2.parquet,conta,VARCHAR,15168,0,42,Internos | Externos | % da DC sobre a RCL AJUSTADA (I/VI)
+rgf2,rgf2,interim/rgf2.parquet,valor,DOUBLE,15168,0,11211,-16798115675.48 … 973831484963.0
+descriptions,descriptions,interim/descriptions.parquet,year,BIGINT,69723,0,5,2025 | 2024 | 2023
+descriptions,descriptions,interim/descriptions.parquet,type,VARCHAR,69723,0,3,account | revenue | expenditure
+descriptions,descriptions,interim/descriptions.parquet,code,VARCHAR,69723,0,18787,10000000 | 100000000 | 11000000
+descriptions,descriptions,interim/descriptions.parquet,description,VARCHAR,69723,0,12511,ELEMENTO GENÉRICO | DESPESAS DE EXERCÍCIOS ANTERIORES | CONTRIBUIÇÕES
+manifest,manifest,derived/manifest.csv,file,VARCHAR,7911,0,7911,raw/siconfi/entes/all/all/default.json.gz | raw/siconfi/extrato_entregas/2015/11/default.json.gz | raw/siconfi/extrato_entregas/2015/12/default.json.gz
+manifest,manifest,derived/manifest.csv,url,VARCHAR,7911,0,7911,https://apidatalake.tesouro.gov.br/ords/siconfi/tt/entes? | https://apidatalake.tesouro.gov.br/ords/siconfi/tt/extrato_e | https://apidatalake.tesouro.gov.br/ords/siconfi/tt/extrato_e
+manifest,manifest,derived/manifest.csv,retrieved_at,TIMESTAMP WITH TIME ZONE,7911,0,7910,2026-12-22 19:00:46+00 | 2026-12-22 18:59:20+00 | 2026-12-22 18:59:21+00
+manifest,manifest,derived/manifest.csv,items,BIGINT,7911,0,1933,1 … 5598
+manifest,manifest,derived/manifest.csv,sha256_of_body,VARCHAR,7911,0,7911,001a766b3abf0e5895ce032d2bb2a99fbdd4a4725525ac64fd7795dda4ec | 001ab816c0e127b97cb399f36857165d453227131e6aec85634cc87d7308 | 001ed4509f12214a8bb8826cd54e8bfb976a721b95f9bfe7ec27766e41b5
+nature_inventory,nature_inventory,derived/nature_inventory.csv,type,VARCHAR,1388,0,2,revenue | expenditure
+nature_inventory,nature_inventory,derived/nature_inventory.csv,code,VARCHAR,1388,0,1388,11125001 | 11125003 | 11125005
+nature_inventory,nature_inventory,derived/nature_inventory.csv,description,VARCHAR,1388,111,996,ELEMENTO GENÉRICO | DESPESAS DE EXERCÍCIOS ANTERIORES | CONTRIBUIÇÕES
+nature_inventory,nature_inventory,derived/nature_inventory.csv,titles,BIGINT,1388,0,3,0 … 2
+nature_inventory,nature_inventory,derived/nature_inventory.csv,intra,BOOLEAN,1388,0,2,false | true
+nature_inventory,nature_inventory,derived/nature_inventory.csv,years,VARCHAR,1388,0,7,2023 2024 2025 | 2025 | 2024 2025
+nature_inventory,nature_inventory,derived/nature_inventory.csv,units,BIGINT,1388,0,27,1 … 27
+nature_inventory,nature_inventory,derived/nature_inventory.csv,value_brl,DOUBLE,1388,0,1386,-1117885.38 … 1561789813552.63
+rule_mapping,rule_mapping,derived/rule_mapping.csv,type,VARCHAR,1213,0,2,revenue | expenditure
+rule_mapping,rule_mapping,derived/rule_mapping.csv,code,VARCHAR,1213,0,1213,11125001 | 11125003 | 11125005
+rule_mapping,rule_mapping,derived/rule_mapping.csv,description,VARCHAR,1213,18,972,ELEMENTO GENÉRICO | DESPESAS DE EXERCÍCIOS ANTERIORES | CONTRIBUIÇÕES
+rule_mapping,rule_mapping,derived/rule_mapping.csv,value_brl,DOUBLE,1213,0,1211,-1117885.38 … 1561789813552.63
+rule_mapping,rule_mapping,derived/rule_mapping.csv,gfs,VARCHAR,1213,0,51,22 | 211 | 1441
+rule_mapping,rule_mapping,derived/rule_mapping.csv,alternative,VARCHAR,1213,928,19,2 | 1422 | 33
+rule_mapping,rule_mapping,derived/rule_mapping.csv,open_question_affects,VARCHAR,1213,928,2,category | balance
+rule_mapping,rule_mapping,derived/rule_mapping.csv,pattern,VARCHAR,1213,0,253,171 | 1911 | 1922
+rule_mapping,rule_mapping,derived/rule_mapping.csv,source,VARCHAR,1213,0,88,"MEF 2015, Annex 3 (states) | MEF 2015, Annex 3 (states); GFSM 2014, 6.27 and 6.33 | MEF 2015, Annex 3 (states); GFSM 2014, 5.103"
+rule_mapping,rule_mapping,derived/rule_mapping.csv,note,VARCHAR,1213,759,57,Recovery of expense reduces expense (GFSM 6.4) | Object not given | GFSM 5.138 lists court fees and licences as administrative f
+generic_revenue_by_source,generic_revenue_by_source,derived/generic_revenue_by_source.csv,code,VARCHAR,185,0,2,29999901 | 13999901
+generic_revenue_by_source,generic_revenue_by_source,derived/generic_revenue_by_source.csv,source,VARCHAR,185,0,27,501 | 759 | 500
+generic_revenue_by_source,generic_revenue_by_source,derived/generic_revenue_by_source.csv,uf,BIGINT,185,0,24,32 | 25 | 35
+generic_revenue_by_source,generic_revenue_by_source,derived/generic_revenue_by_source.csv,year,BIGINT,185,0,3,2025 | 2023 | 2024
+generic_revenue_by_source,generic_revenue_by_source,derived/generic_revenue_by_source.csv,value_brl,DOUBLE,185,0,183,0.0 … 22029720454.69
+paid_expenditure_check,paid_expenditure_check,derived/paid_expenditure_check.csv,year,BIGINT,135,0,5,2021 | 2022 | 2023
+paid_expenditure_check,paid_expenditure_check,derived/paid_expenditure_check.csv,uf,BIGINT,135,0,27,11 | 12 | 13
+paid_expenditure_check,paid_expenditure_check,derived/paid_expenditure_check.csv,n_rows,BIGINT,135,0,135,171 … 52670
+paid_expenditure_check,paid_expenditure_check,derived/paid_expenditure_check.csv,rows_with_nd,BIGINT,135,0,135,0 … 50643
+paid_expenditure_check,paid_expenditure_check,derived/paid_expenditure_check.csv,published,DOUBLE,135,2,133,4559030824.77 … 320738351161.26
+paid_expenditure_check,paid_expenditure_check,derived/paid_expenditure_check.csv,diff_with_intra,DOUBLE,135,4,62,-675468585.54 … 33310148369.56
+paid_expenditure_check,paid_expenditure_check,derived/paid_expenditure_check.csv,diff_without_intra,DOUBLE,135,4,95,-17389392299.32 … 4152304835.33
+double_entry_check,double_entry_check,derived/double_entry_check.csv,year,BIGINT,405,0,5,2021 | 2022 | 2023
+double_entry_check,double_entry_check,derived/double_entry_check.csv,uf,BIGINT,405,0,27,11 | 12 | 13
+double_entry_check,double_entry_check,derived/double_entry_check.csv,classes,VARCHAR,405,0,3,1-4 | 5-6 | 7-8
+double_entry_check,double_entry_check,derived/double_entry_check.csv,debits,DOUBLE,405,0,405,23082262427.11 … 10295069938586.75
+double_entry_check,double_entry_check,derived/double_entry_check.csv,debits_minus_credits,DOUBLE,405,0,10,-8864777421.06 … 9983863240.94
+state_context,state_context,derived/state_context.csv,uf,BIGINT,135,0,27,11 | 12 | 13
+state_context,state_context,derived/state_context.csv,name,VARCHAR,135,0,27,Acre | Alagoas | Amapá
+state_context,state_context,derived/state_context.csv,year,BIGINT,135,0,5,2021 | 2022 | 2023
+state_context,state_context,derived/state_context.csv,gdp_brl_million,DOUBLE,135,27,108,18202.579 … 3662443.17
+state_context,state_context,derived/state_context.csv,population,BIGINT,135,0,135,654972 … 46081801
+state_context,state_context,derived/state_context.csv,gross_debt_brl,DOUBLE,135,0,135,1731141898.72 … 382603718968.85
+state_context,state_context,derived/state_context.csv,net_debt_brl,DOUBLE,135,0,135,-14728876229.25 … 330471301118.9
+state_context,state_context,derived/state_context.csv,net_current_revenue_brl,DOUBLE,135,0,135,5540254194.44 … 266221395322.55

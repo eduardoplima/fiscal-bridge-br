@@ -7,3 +7,10 @@ __pycache__/
 
 # Rebuilt from data/raw by scripts/build_interim.py
 data/interim/
+
+# Web application
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.pytest_cache/
