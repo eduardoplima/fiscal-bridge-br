@@ -1,12 +1,13 @@
 # /// script
 # dependencies = ["openpyxl", "xlrd"]
 # ///
-"""State GDP and population, 2021-2025, from the IBGE files in data/raw/ibge.
+"""State GDP, population, debt and net current revenue, 2021-2025.
 
 Usage: uv run scripts/build_context.py
 Writes data/derived/state_context.csv. A value that IBGE has not published stays empty.
 Population is the 2024 revision of the projections: one consistent series for the five years. The yearly
 estimates (SIDRA 6579) skip 2022 and 2023, and 2021 predates the 2022 census.
+GDP and population come from data/raw/ibge; debt and net current revenue from RGF Annex 2, 3rd period.
 """
 import csv
 import zipfile
@@ -15,9 +16,13 @@ from pathlib import Path
 import openpyxl
 import xlrd
 
+from collect import annex2
+
 DATA = Path(__file__).resolve().parent.parent / "data"
 IBGE = DATA / "raw" / "ibge"
 YEARS = range(2021, 2026)
+DEBT = {"gross_debt_brl": "DividaConsolidada", "net_debt_brl": "DividaConsolidadaLiquida",
+        "net_current_revenue_brl": "RGF2ReceitaCorrenteLiquida"}
 
 
 def parse_population(rows):
@@ -32,6 +37,17 @@ def parse_gdp(rows):
     cols = {int(c): i for i, c in enumerate(header) if isinstance(c, float) and int(c) in YEARS}
     return {(r[0].strip(), y): r[i] for r in rows for y, i in cols.items()
             if isinstance(r[0], str) and isinstance(r[i], float) and r is not header}
+
+
+def parse_debt(rows):
+    """Year-end values of RGF Annex 2 for the items in DEBT. Fail if an item is missing or repeated."""
+    out = []
+    for code in DEBT.values():
+        v = [r["valor"] for r in rows if r["cod_conta"] == code and r["coluna"] == "Até o 3º Quadrimestre"]
+        if len(v) != 1:
+            raise ValueError(f"{code}: {len(v)} values")
+        out.append(v[0])
+    return out
 
 
 def main():
@@ -49,11 +65,11 @@ def main():
         raise ValueError(f"no GDP row for {missing}")
     with open(DATA / "derived" / "state_context.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["uf", "name", "year", "gdp_brl_million", "population"])
+        w.writerow(["uf", "name", "year", "gdp_brl_million", "population", *DEBT])
         for uf, name in sorted(names.items()):
             for y in YEARS:
                 g = gdp.get((name, y))
-                w.writerow([uf, name, y, "" if g is None else round(g, 3), pop[uf, y]])
+                w.writerow([uf, name, y, "" if g is None else round(g, 3), pop[uf, y], *parse_debt(annex2(uf, y))])
     print("units", len(names), "| years with GDP", sorted({y for n, y in gdp if n in names.values()}))
 
 
