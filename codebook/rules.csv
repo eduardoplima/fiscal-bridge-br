@@ -1,0 +1,303 @@
+type,pattern,gfs,alternative,source,note
+revenue,111250,1131,,"MEF 2015, Annex 3 (municipalities); GFSM 2014, 5.49",
+revenue,111251,1136,,"MEF 2015, Annex 3 (states); GFSM 2014, 5.53 and 5.80","A tax on vehicles as property, which 5.80 keeps out of 11451"
+revenue,111252,1133,,"MEF 2015, Annex 3 (states); GFSM 2014, 5.51",
+revenue,111253,1141,,"GFSM 2014, 5.61",Tax on the change of ownership of property (11414)
+revenue,111301,1111,,"MEF 2015, Annex 3 (states); GFSM 2014, 5.42",
+revenue,111302,1112,,"MEF 2015, Annex 3 (Union)",
+revenue,111303,1111,,"MEF 2015, Annex 3 (states); GFSM 2014, 5.42",
+revenue,11130321,1112,,"MEF 2015, Annex 3 (Union: withheld on capital)",
+revenue,11130322,1112,,"MEF 2015, Annex 3 (Union: withheld on capital)",
+revenue,11130331,1113,,"MEF 2015, Annex 3 (Union: remittances abroad)",Other withheld income: payer type unknown
+revenue,11130332,1112,,"MEF 2015, Annex 3 (Union: withheld on capital)",
+revenue,11130333,1112,,"MEF 2015, Annex 3 (Union: withheld on capital)",
+revenue,1113034,1113,,"MEF 2015, Annex 3 (Union: remittances abroad)",Other withheld income: payer type unknown
+revenue,1114,1141,,"MEF 2015, Annex 3 (states, municipalities); GFSM 2014, 5.57",
+revenue,1119,116,,"GFSM 2014, 5.93",
+revenue,1121,1145,1422,"GFSM 2014, 5.73-5.74",Tax if the fee is not proportional to the control done
+revenue,1122,1145,1422,"MEF 2015, Annex 3 (states)",GFSM 5.138 lists court fees and licences as administrative fees
+revenue,1131,1135,,"MEF 2015, Annex 3 (municipalities)",
+revenue,1211,1141,,"GFSM 2014, 5.60","Taxes on turnover, not social contributions (5.96); residual amounts"
+revenue,1212,1141,,"GFSM 2014, 5.60","Taxes on turnover, not social contributions (5.96); residual amounts"
+revenue,1215,1221,33,"GFSM 2014, 5.98-5.99; MEF 2015, Annex 3 uses 1211","GFSM 5.95: contributions that create a pension liability are not revenue. No explicit cash-basis rule found, unlike benefits (6.106)"
+revenue,12150211,1222,33,"GFSM 2014, 5.98-5.99; MEF 2015, Annex 3 uses 1212",As employee contributions
+revenue,12150212,1222,33,"GFSM 2014, 5.98-5.99; MEF 2015, Annex 3 uses 1212",As employee contributions
+revenue,12150213,1222,33,"GFSM 2014, 5.98-5.99; MEF 2015, Annex 3 uses 1212",As employee contributions
+revenue,12150214,1222,33,"GFSM 2014, 5.98-5.99; MEF 2015, Annex 3 uses 1212",As employee contributions
+revenue,12150215,1222,33,"GFSM 2014, 5.98-5.99; MEF 2015, Annex 3 uses 1212",As employee contributions
+revenue,12150216,1222,33,"GFSM 2014, 5.98-5.99; MEF 2015, Annex 3 uses 1212",As employee contributions
+revenue,1215022,1222,33,"GFSM 2014, 5.98-5.99; MEF 2015, Annex 3 uses 1212",As employee contributions
+revenue,121551,1222,33,"GFSM 2014, 5.98-5.99; MEF 2015, Annex 3 uses 1212",As employee contributions
+revenue,121553,1222,33,"GFSM 2014, 5.98-5.99; MEF 2015, Annex 3 uses 1212",As employee contributions
+revenue,1216,1221,,"MEF 2015, Annex 3 (states: other social contributions)",
+revenue,1217,1143,,"MEF 2015, Annex 3 (Union)",
+revenue,1219,1221,,"MEF 2015, Annex 3 (states: other social contributions)",
+revenue,1221,1144,,"MEF 2015, Annex 3 (states: economic contributions)",
+revenue,1241,1144,1145,"GFSM 2014, 5.69",Street lighting contribution; not in Annex 3
+revenue,1311,142,1415,"GFSM 2014, 5.131",Rental of buildings is a sale of services; bare land would be rent
+revenue,1321,1411,,"GFSM 2014, 5.108",
+revenue,132104,1411,4,"GFSM 2014, 5.108",Return of pension fund assets may include holding gains; not separable
+revenue,132106,1412,,"GFSM 2014, 5.111",Interest on equity (JCP) is a distribution of profit
+revenue,1322,1412,,"MEF 2015, Annex 3 (states, Union)",
+revenue,1323,1412,,"MEF 2015, Annex 3 (states, Union)",
+revenue,1329,1414,1411,"GFSM 2014, 5.121",Title does not say which securities; Annex 6 treats it as financial
+revenue,133,1415,314,"MEF 2015, Annex 3 (states)",A concession that transfers control of the asset would be a disposal (5.124)
+revenue,134,1415,,"GFSM 2014, 5.122-5.130",
+revenue,134901,1441,143,"GFSM 2014, 5.147",Environmental compensation
+revenue,1351,142,,"GFSM 2014, 5.136","Royalties from intellectual property, a produced asset"
+revenue,1361,142,314,"GFSM 2014, 5.136",Sale of the right to run the payroll; not in the manuals
+revenue,1399,14,1411,"GFSM 2014, 5.106","Title says only ""other property revenue"""
+revenue,1411,142,,"MEF 2015, Annex 3 (states: services); GFSM 2014, 5.139",
+revenue,1511,142,,"MEF 2015, Annex 3 (states: services); GFSM 2014, 5.139",
+revenue,161,142,,"MEF 2015, Annex 3 (states: services); GFSM 2014, 5.139",
+revenue,161103,1422,,"GFSM 2014, 5.138",
+revenue,162,142,,"MEF 2015, Annex 3 (states: services); GFSM 2014, 5.139",
+revenue,1631,142,,"MEF 2015, Annex 3 (states: services); GFSM 2014, 5.139",
+revenue,1632,142,,"MEF 2015, Annex 3 (states: services); GFSM 2014, 5.139",
+revenue,164,1411,,"GFSM 2014, 5.108",
+revenue,164102,142,,"GFSM 2014, 5.138",Fees for guarantees
+revenue,1699,142,,"MEF 2015, Annex 3 (states: services); GFSM 2014, 5.139",
+revenue,171,1331,,"MEF 2015, Annex 3 (states); GFSM 2014, 5.103",
+revenue,172,1331,,"MEF 2015, Annex 3 (states); GFSM 2014, 5.103",
+revenue,173,1331,,"MEF 2015, Annex 3 (states); GFSM 2014, 5.103",
+revenue,1741,1441,,"GFSM 2014, 5.147",
+revenue,175,1331,,"MEF 2015, Annex 3 (states); GFSM 2014, 5.103",
+revenue,1761,132,,"MEF 2015, Annex 3 (states: 1321)",
+revenue,179,1441,,"GFSM 2014, 5.147",
+revenue,1911,143,,"MEF 2015, Annex 3 (states); GFSM 2014, 5.142",
+revenue,1921,1441,2,"MEF 2015, Annex 3 (states: 419200000)",Recovery of expense reduces expense (GFSM 6.4)
+revenue,192105,1442,,"GFSM 2014, 5.148",Major compensation for disasters
+revenue,1922,1441,2,"MEF 2015, Annex 3 (states: 419200000)",Recovery of expense reduces expense (GFSM 6.4)
+revenue,19220121,32,1441,"GFSM 2014, 9.3",Labelled as financial in the title and in Annex 6
+revenue,19220122,32,1441,"GFSM 2014, 9.3",Labelled as financial in the title and in Annex 6
+revenue,1922064,32,1441,"GFSM 2014, 9.3",Labelled as financial in the title and in Annex 6
+revenue,1923,1441,2,"MEF 2015, Annex 3 (states: 419200000)",Recovery of expense reduces expense (GFSM 6.4)
+revenue,1931,143,,"MEF 2015, Annex 3 (states); GFSM 2014, 5.142",
+revenue,1941,143,,"MEF 2015, Annex 3 (states); GFSM 2014, 5.142",
+revenue,1942,143,,"MEF 2015, Annex 3 (states); GFSM 2014, 5.142",
+revenue,1944,1411,,"GFSM 2014, 5.24",Late charges on loans granted
+revenue,1999,1441,,"MEF 2015, Annex 3 (states: 419900000)",
+revenue,199903,1331,,"GFSM 2014, 5.101","Compensation between pension regimes, both of government"
+revenue,199911,4,,"GFSM 2014, Table 4.3",Exchange rate variation
+revenue,19991211,143,1441,"GFSM 2014, 5.142",Legal charges on overdue debts
+revenue,19991212,143,1441,"GFSM 2014, 5.142",Legal charges on overdue debts
+revenue,199916,143,,"GFSM 2014, 5.142",
+revenue,1999993,14,1411,"GFSM 2014, 5.106","Title says ""financial""; Annex 6 excludes it"
+revenue,21,33,,"GFSM 2014, 5.8 and 9.4",
+revenue,2211,32,,"GFSM 2014, 5.8 and 9.4",
+revenue,2213,31,,"MEF 2015, Annex 3 (Union: asset sales); GFSM 2014, 8.4",
+revenue,2221,31,,"MEF 2015, Annex 3 (Union: asset sales); GFSM 2014, 8.4",
+revenue,23,3204,,"GFSM 2014, 5.8 and 9.4",
+revenue,241,1332,,"MEF 2015, Annex 3 (states)",
+revenue,242,1332,,"MEF 2015, Annex 3 (states)",
+revenue,243,1332,,"MEF 2015, Annex 3 (states)",
+revenue,2441,1442,,"MEF 2015, Annex 3 (states: 424300000)",
+revenue,245,1332,,"MEF 2015, Annex 3 (states)",
+revenue,2461,132,,"MEF 2015, Annex 3 (states: transfers from abroad)",
+revenue,249,1442,,"MEF 2015, Annex 3 (states: 424300000)",
+revenue,2911,33,,"GFSM 2014, 9.4",Capital paid into an entity of the state
+revenue,2999,1442,32,"MEF 2015, Annex 3 (states: 425000000)","Title says only ""other capital revenue"""
+expenditure,3120,2631,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,3130,2631,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,3131,2631,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,3135,2631,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,3136,2631,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,3140,2631,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,3141,2631,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,3145,2631,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,3146,2631,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,3150,2821,,"MEF 2015, Annex 3 (states: 333500000); GFSM 2014, 6.123",
+expenditure,3160,25,,"MEF 2015, Annex 3 (states: 333600000)",
+expenditure,3170,2631,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,3171,2631,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,3173,2631,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,3174,2631,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,3175,2631,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,3176,2631,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,3180,262,,"MEF 2015, Annex 3 (states)",
+expenditure,319.00,2,,"GFSM 2014, Table A8.2",Object not given
+expenditure,319.01,273,,"MEF 2015, Annex 3 (states); GFSM 2014, 6.106","On a cash basis, pensions of employees are expense (6.106)"
+expenditure,319.03,273,,"MEF 2015, Annex 3 (states); GFSM 2014, 6.106","On a cash basis, pensions of employees are expense (6.106)"
+expenditure,319.04,211,,"MEF 2015, Annex 3 (states, municipalities); GFSM 2014, 6.13",
+expenditure,319.05,273,,"MEF 2015, Annex 3 (states); GFSM 2014, 6.106","On a cash basis, pensions of employees are expense (6.106)"
+expenditure,319.07,212,,"MEF 2015, Annex 3 (municipalities, Union); GFSM 2014, 6.21",
+expenditure,319.08,273,,"GFSM 2014, 6.104",
+expenditure,319.11,211,,"MEF 2015, Annex 3 (states, municipalities); GFSM 2014, 6.13",
+expenditure,319.12,211,,"MEF 2015, Annex 3 (states, municipalities); GFSM 2014, 6.13",
+expenditure,319.13,212,,"MEF 2015, Annex 3 (municipalities, Union); GFSM 2014, 6.21",
+expenditure,319.16,211,,"MEF 2015, Annex 3 (states, municipalities); GFSM 2014, 6.13",
+expenditure,319.17,211,,"MEF 2015, Annex 3 (states, municipalities); GFSM 2014, 6.13",
+expenditure,319.67,32,,"GFSM 2014, 9.3",Deposits in court
+expenditure,319.86,2631,,"GFSM 2014, 6.92",Compensation between pension regimes
+expenditure,319.91,211,273,"GFSM 2014, 6.13",Court orders of unknown beneficiary
+expenditure,319.9109,273,,"GFSM 2014, 6.106",Court orders of retired staff and survivors
+expenditure,319.9110,273,,"GFSM 2014, 6.106",Court orders of retired staff and survivors
+expenditure,319.9112,273,,"GFSM 2014, 6.106",Court orders of retired staff and survivors
+expenditure,319.9113,273,,"GFSM 2014, 6.106",Court orders of retired staff and survivors
+expenditure,319.9115,273,,"GFSM 2014, 6.106",Court orders of retired staff and survivors
+expenditure,319.9116,273,,"GFSM 2014, 6.106",Court orders of retired staff and survivors
+expenditure,319.9118,273,,"GFSM 2014, 6.106",Court orders of retired staff and survivors
+expenditure,319.9119,273,,"GFSM 2014, 6.106",Court orders of retired staff and survivors
+expenditure,319.9123,273,,"GFSM 2014, 6.106",Court orders of retired staff and survivors
+expenditure,319.9124,273,,"GFSM 2014, 6.106",Court orders of retired staff and survivors
+expenditure,319.9128,273,,"GFSM 2014, 6.106",Court orders of retired staff and survivors
+expenditure,319.9129,273,,"GFSM 2014, 6.106",Court orders of retired staff and survivors
+expenditure,319.9130,273,,"GFSM 2014, 6.106",Court orders of retired staff and survivors
+expenditure,319.9131,273,,"GFSM 2014, 6.106",Court orders of retired staff and survivors
+expenditure,319.9136,273,,"GFSM 2014, 6.106",Court orders of retired staff and survivors
+expenditure,319.9137,273,,"GFSM 2014, 6.106",Court orders of retired staff and survivors
+expenditure,319.92,2,,"GFSM 2014, Table A8.2",Object not given
+expenditure,319.93,2,,"GFSM 2014, Table A8.2",Object not given
+expenditure,319.94,211,273,"GFSM 2014, 6.13",Back pay or severance
+expenditure,319.9498,273,,"GFSM 2014, 6.16 and 6.104",Severance
+expenditure,319.96,211,,"GFSM 2014, 6.13",Seconded staff
+expenditure,319.99,2,,"GFSM 2014, Table A8.2",Object not given
+expenditure,32,24,,"GFSM 2014, 6.62-6.65",
+expenditure,32..22,22,24,"GFSM 2014, 9.8",Fees and commissions on debt are not interest; Annex 6 excludes them
+expenditure,3320,2631,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,3322,22,,"GFSM 2014, 6.27",Execution delegated to another government
+expenditure,3330,2631,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,3331,2631,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,3332,22,,"GFSM 2014, 6.27",Execution delegated to another government
+expenditure,3335,2631,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,3336,2631,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,3340,2631,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,3341,2631,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,3342,22,,"GFSM 2014, 6.27",Execution delegated to another government
+expenditure,3345,2631,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,3346,2631,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,3350,2821,,"MEF 2015, Annex 3 (states: 333500000); GFSM 2014, 6.123",
+expenditure,335085,2821,22,"MEF 2015, Annex 3 (states: 333500000)","Management contracts, mostly health: may be the purchase of a service"
+expenditure,3360,25,,"MEF 2015, Annex 3 (states: 333600000)",
+expenditure,3367,25,,"MEF 2015, Annex 3 (states: 333904500)",
+expenditure,336783,22,311,"GFSM 2014, 6.50",PPP payments: depends on who owns the asset (Box A4.4)
+expenditure,3370,2631,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,3371,2631,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,3372,22,,"GFSM 2014, 6.27",Execution delegated to another government
+expenditure,3373,2631,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,3374,2631,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,3375,2631,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,3376,2631,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,3380,262,,"MEF 2015, Annex 3 (states)",
+expenditure,339.00,2,,"GFSM 2014, Table A8.2",Object not given
+expenditure,339.04,211,,"MEF 2015, Annex 3 (municipalities)",
+expenditure,339.08,273,272,"GFSM 2014, 6.104; MEF 2015, Annex 3 uses 272",Benefits of employees and their dependants
+expenditure,339.10,272,,"GFSM 2014, 6.101",
+expenditure,339.14,22,,"GFSM 2014, 6.36",
+expenditure,339.15,22,,"GFSM 2014, 6.36",
+expenditure,339.18,2821,,"GFSM 2014, 6.123",
+expenditure,339.19,22,211,"GFSM 2014, 6.35",Uniform allowance
+expenditure,339.20,2821,,"GFSM 2014, 6.123",
+expenditure,339.27,2822,,"GFSM 2014, 6.124",Guarantees called
+expenditure,339.29,2811,,"GFSM 2014, 6.109",
+expenditure,339.30,22,,"MEF 2015, Annex 3 (states); GFSM 2014, 6.27 and 6.33",
+expenditure,339.31,2821,,"GFSM 2014, 6.123",
+expenditure,339.32,272,22,"GFSM 2014, 6.40",Goods bought and given to households
+expenditure,339.33,22,,"GFSM 2014, 6.36",
+expenditure,339.34,22,,"MEF 2015, Annex 3 (states); GFSM 2014, 6.27 and 6.33",
+expenditure,339.35,22,,"MEF 2015, Annex 3 (states); GFSM 2014, 6.27 and 6.33",
+expenditure,339.36,22,,"MEF 2015, Annex 3 (states); GFSM 2014, 6.27 and 6.33",
+expenditure,339.37,22,,"MEF 2015, Annex 3 (states); GFSM 2014, 6.27 and 6.33",
+expenditure,339.38,22,,"MEF 2015, Annex 3 (states); GFSM 2014, 6.27 and 6.33",
+expenditure,339.39,22,,"MEF 2015, Annex 3 (states); GFSM 2014, 6.27 and 6.33",
+expenditure,339.40,22,,"MEF 2015, Annex 3 (states); GFSM 2014, 6.27 and 6.33",
+expenditure,339.41,2821,,"GFSM 2014, 6.122",
+expenditure,339.45,25,,"MEF 2015, Annex 3 (states)",
+expenditure,339.46,211,273,"MEF 2015, Annex 3 (Union: 333903940)",GFSM 6.16 lists meals as a social benefit of employees
+expenditure,339.47,2821,,"GFSM 2014, 6.123",Taxes and contributions paid by the state
+expenditure,339.48,272,,"MEF 2015, Annex 3 (states: 333904800)",
+expenditure,339.49,211,,"GFSM 2014, 6.18",
+expenditure,339.59,272,,"MEF 2015, Annex 3 (states: 333904800)",
+expenditure,339.62,312,,"MEF 2015, Annex 3 (states: 345906200)",
+expenditure,339.67,32,,"GFSM 2014, 9.3",Deposits in court
+expenditure,339.81,2631,,"GFSM 2014, 6.92",
+expenditure,339.86,2631,,"GFSM 2014, 6.92",Compensation between pension regimes
+expenditure,339.91,2821,2,"GFSM 2014, 6.123",Court orders of unknown object
+expenditure,339.9101,272,,"GFSM 2014, 6.40",Health goods and services ordered by courts
+expenditure,339.9102,272,,"GFSM 2014, 6.40",Health goods and services ordered by courts
+expenditure,339.92,2,,"GFSM 2014, Table A8.2",Object not given
+expenditure,339.93,2821,,"MEF 2015, Annex 3 (states: 333909300)",
+expenditure,339.95,22,,"GFSM 2014, 6.36",
+expenditure,339.96,211,,"GFSM 2014, 6.13",Seconded staff
+expenditure,339.98,2,,"GFSM 2014, Table A8.2",Object not given
+expenditure,339.99,2,,"GFSM 2014, Table A8.2",Object not given
+expenditure,33909295,4,,"GFSM 2014, Table 4.3",Exchange rate variation
+expenditure,4420,2632,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,4422,311,,"GFSM 2014, 8.24",Execution delegated to another government
+expenditure,4430,2632,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,4431,2632,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,4435,2632,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,4436,2632,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,4440,2632,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,4441,2632,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,4442,311,,"GFSM 2014, 8.24",Execution delegated to another government
+expenditure,4445,2632,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,4446,2632,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,4450,2822,,"MEF 2015, Annex 3 (states: 344500000)",
+expenditure,4460,2822,,"MEF 2015, Annex 3 (municipalities: 345600000)",
+expenditure,4467,311,2822,"GFSM 2014, A4.65",PPP: public contribution to works; depends on who owns the asset
+expenditure,4470,2632,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,4471,2632,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,4472,311,,"GFSM 2014, 8.24",Execution delegated to another government
+expenditure,4473,2632,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,4474,2632,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,4475,2632,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,4476,2632,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,4480,262,,"MEF 2015, Annex 3 (states)",
+expenditure,449.00,2M,,"GFSM 2014, Table 4A.1",Object not given
+expenditure,449.04,311,,"GFSM 2014, 6.27 and 8.24",Inputs to own investment projects
+expenditure,449.14,311,,"GFSM 2014, 6.27 and 8.24",Inputs to own investment projects
+expenditure,449.18,2821,,"GFSM 2014, 6.123",
+expenditure,449.20,2821,,"GFSM 2014, 6.123",
+expenditure,449.30,311,,"GFSM 2014, 6.27 and 8.24",Inputs to own investment projects
+expenditure,449.33,311,,"GFSM 2014, 6.27 and 8.24",Inputs to own investment projects
+expenditure,449.35,311,,"GFSM 2014, 6.27 and 8.24",Inputs to own investment projects
+expenditure,449.36,311,,"GFSM 2014, 6.27 and 8.24",Inputs to own investment projects
+expenditure,449.37,311,,"GFSM 2014, 6.27 and 8.24",Inputs to own investment projects
+expenditure,449.39,311,,"GFSM 2014, 6.27 and 8.24",Inputs to own investment projects
+expenditure,449.40,311,,"GFSM 2014, 6.27 and 8.24",Inputs to own investment projects
+expenditure,449.47,311,,"GFSM 2014, 6.27 and 8.24",Inputs to own investment projects
+expenditure,449.51,311,,"MEF 2015, Annex 3 (states)",
+expenditure,449.52,311,,"MEF 2015, Annex 3 (states)",
+expenditure,449.61,31,,"MEF 2015, Annex 3 (Union: land); GFSM 2014, 8.4",Land and buildings not separated
+expenditure,449.91,2M,,"GFSM 2014, Table 4A.1",Object not given
+expenditure,449.92,2M,,"GFSM 2014, Table 4A.1",Object not given
+expenditure,449.93,2822,31,"GFSM 2014, 6.124",Indemnities; expropriation would be the purchase of an asset
+expenditure,449.95,311,,"GFSM 2014, 6.27",
+expenditure,449.99,2M,,"GFSM 2014, Table 4A.1",Object not given
+expenditure,455066,3204,,"GFSM 2014, 9.4",
+expenditure,456066,3204,,"GFSM 2014, 9.4",
+expenditure,459.66,3204,,"GFSM 2014, 9.4",
+expenditure,4520,2632,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,4530,2632,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,4531,2632,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,4535,2632,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,4536,2632,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,4540,2632,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,4541,2632,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,4545,2632,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,4546,2632,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,4550,2822,,"MEF 2015, Annex 3 (states: 344500000)",
+expenditure,4560,2822,,"MEF 2015, Annex 3 (municipalities: 345600000)",
+expenditure,4567,311,2822,"GFSM 2014, A4.65",PPP: public contribution to works; depends on who owns the asset
+expenditure,4570,2632,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,4571,2632,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,4573,2632,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,4574,2632,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,4575,2632,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,4576,2632,,"MEF 2015, Annex 3 (states: transfers); GFSM 2014, 6.92",
+expenditure,4580,262,,"MEF 2015, Annex 3 (states)",
+expenditure,459.00,2M,32,"GFSM 2014, Table 4A.1",Object not given; may be financial
+expenditure,459.27,2822,,"GFSM 2014, 6.124",
+expenditure,459.61,31,,"MEF 2015, Annex 3 (Union: land); GFSM 2014, 8.4",
+expenditure,459.62,312,,"MEF 2015, Annex 3 (states)",
+expenditure,459.63,3203,,"GFSM 2014, 9.4",
+expenditure,459.64,3205,,"GFSM 2014, 9.4",
+expenditure,459.65,3205,2822,"GFSM 2014, Box 6.3",Capital transfer if no realistic return is expected
+expenditure,459.67,32,,"GFSM 2014, 9.3",
+expenditure,459.84,3205,2822,"GFSM 2014, 9.4",Share in funds; an effective claim is needed
+expenditure,459.91,2M,32,"GFSM 2014, Table 4A.1",Object not given; may be financial
+expenditure,459.92,2M,32,"GFSM 2014, Table 4A.1",Object not given; may be financial
+expenditure,459.93,2822,32,"GFSM 2014, 6.124",Object not given
+expenditure,459.99,2M,32,"GFSM 2014, Table 4A.1",Object not given; may be financial
+expenditure,46,33,,"GFSM 2014, 9.4",

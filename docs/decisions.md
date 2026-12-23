@@ -38,6 +38,8 @@ Paper period superseded on 2026-12-23. Decided by Eduardo. Replaces the one-year
 
 ## Open
 
+- The codebook questions that change the primary balance: see `docs/codebook.md`.
+- Primary balance excluding interest expense only, or net interest (proposed: net, as in Annex 6).
 - Whether to recompute the RREO balance under one rule: the Annex 6 rules also changed in 2024 and 2025.
 - Units that publish paid expenditure without intra-budgetary amounts after 2022: Rio de Janeiro 2023 and 2024,
   Amapá 2024.
