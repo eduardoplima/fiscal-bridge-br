@@ -3,7 +3,9 @@ ibge/contas_regionais_2024_especiais_2010_2024.zip,https://ftp.ibge.gov.br/Conta
 ibge/projecoes_2024_tab4_indicadores.xlsx,https://ftp.ibge.gov.br/Projecao_da_Populacao/Projecao_da_Populacao_2024/projecoes_2024_tab4_indicadores.xlsx,2026-12-23,0169644992d15a122bc14e42b07d40a3e01fe27303ed2d87cf54fa1f64f00fbc
 ibge/sidra_4709_censo_2022.json,https://servicodados.ibge.gov.br/api/v3/agregados/4709/periodos/2022/variaveis/93?localidades=N3[all],2026-12-23,75bdf2ea2300370955a35d9c1477f8fe1e5b0597852c4ab0f3e236e27f7ae4be
 ibge/sidra_6579_populacao_estimada.json,https://servicodados.ibge.gov.br/api/v3/agregados/6579/periodos/2021|2024|2025/variaveis/9324?localidades=N3[all],2026-12-23,d7d23fd7b732e95b6414c4759d9ce4525a4008a69f10392483f904139fbeea18
+imf/gfsm_2014.pdf,https://www.imf.org/external/pubs/ft/gfs/manual/2014/gfsfinal.pdf,2017-08-17,a9784952f445597e35caba3096dd1468276c6adea8b4b109a9df3fcafcb31be9
 stn/2025_leiaute_msc.xlsx,https://thot-arquivos.tesouro.gov.br/publicacao-anexo/27403,2026-12-22,1c69f7f8556a0c63189480ecda1b325ee5d2eabcf9c75aa90c26147659ba7c5e
+stn/manual_estatisticas_fiscais.pdf,https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/28680_1720938/Manual_Estatisticas_Fiscais.pdf,2023-04-20,0d5f08e5fbf2e96cf9075a6188ad80ac088369988aaf2785ef381c2ea04c2f36
 stn/mdf13_mapeamentos_parte3_rreo.zip,https://thot-arquivos.tesouro.gov.br/publicacao-anexo/22085,2026-12-22,ddc0a6a7425c40629972d2e5ea175b01dadce9776cc885cd243560b787d68d8d
 stn/mdf14_mapeamentos_parte3_rreo_2024-11-06.zip,"https://sisweb.tesouro.gov.br/apex/f?p=60031:9:::::P9_ID_ANEXO,P9_SEQ_ID,P9_TX_HASH:270,,A58B09AF94508087C0336FA152E3A679",2026-12-23,7ebca87d4cefbed4039cd17a1e3239960cebb127ef5eded43d850da0b5f3842d
 stn/mdf14_mapeamentos_parte3_rreo_2026-01-12.zip,https://sisweb.tesouro.gov.br/apex/cosis/manuais/mdf.v5 (Anexos),2026-12-23,3abc17db14ddda1bc3232353b8e2f0ab39773649c18139255dddb82394805b6f

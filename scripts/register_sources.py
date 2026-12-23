@@ -20,6 +20,9 @@ SOURCES = {
         SISWEB + "f?p=60031:9:::::P9_ID_ANEXO,P9_SEQ_ID,P9_TX_HASH:270,,A58B09AF94508087C0336FA152E3A679",
     "stn/mdf14_mapeamentos_parte3_rreo_2026-01-12.zip": SISWEB + "cosis/manuais/mdf.v5 (Anexos)",
     "stn/mdf14_mapeamentos_sintese_2026-01-12.pdf": SISWEB + "cosis/manuais/mdf.v5 (Anexos)",
+    "stn/manual_estatisticas_fiscais.pdf": "https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/"
+        "thot/arquivos/publicacoes/28680_1720938/Manual_Estatisticas_Fiscais.pdf",
+    "imf/gfsm_2014.pdf": "https://www.imf.org/external/pubs/ft/gfs/manual/2014/gfsfinal.pdf",
     "stn/msc_documentos_anos_anteriores.zip": THOT + "29893",
     "ibge/contas_regionais_2024_especiais_2010_2024.zip":
         IBGE + "Contas_Regionais/2024/xls/Especiais_2010_2024_xls.zip",
@@ -31,7 +34,7 @@ SOURCES = {
 
 if __name__ == "__main__":
     raw = DATA / "raw"
-    found = {str(p.relative_to(raw)) for d in ("stn", "ibge") for p in (raw / d).iterdir() if p.name[0] != "."}
+    found = {str(p.relative_to(raw)) for d in ("stn", "ibge", "imf") for p in (raw / d).iterdir() if p.name[0] != "."}
     with open(DATA / "derived" / "sources.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["file", "url", "file_date", "sha256"])
