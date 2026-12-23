@@ -42,11 +42,14 @@ def classes():
             print(year, uf, "rows by class", n, flush=True)
 
 
+def annex2(uf, year):
+    return fetch_all("rgf", an_exercicio=year, in_periodicidade="Q", nr_periodo=3, co_tipo_demonstrativo="RGF",
+                     no_anexo="RGF-Anexo 02", co_poder="E", id_ente=uf)
+
+
 def debt():
     for year in YEARS:
-        n = [len(fetch_all("rgf", an_exercicio=year, in_periodicidade="Q", nr_periodo=3,
-                           co_tipo_demonstrativo="RGF", no_anexo="RGF-Anexo 02", co_poder="E", id_ente=uf))
-             for uf in UFS]
+        n = [len(annex2(uf, year)) for uf in UFS]
         print("debt", year, "rows", sum(n), "| no data:", [u for u, k in zip(UFS, n) if not k], flush=True)
 
 
