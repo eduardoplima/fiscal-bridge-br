@@ -1,5 +1,14 @@
 # Decisions
 
+## 2026-12-23: basis of the GFS measure
+
+Agreed by Eduardo. These start the codebook.
+
+- Unit of classification: the nature of revenue and of expenditure (8-digit codes in the MSC), not the PCASP account.
+- Published balance to compare: RREO Annex 6 with RPPS.
+- Intra-budgetary flows are eliminated in the GFS measure: revenue categories 7 and 8, expenditure modality 91.
+- Cash basis: revenue collected; expenditure paid in the year plus carry-overs paid, as in Annex 6.
+
 ## 2026-12-23: reconciliation as the core, no determinants, period 2023-2025
 
 Decided by Eduardo. Replaces the paper period (2021-2025) of the decision below.
@@ -29,10 +38,6 @@ Paper period superseded on 2026-12-23. Decided by Eduardo. Replaces the one-year
 
 ## Open
 
-- Unit of classification: revenue and expenditure nature is recommended.
-- Published balance to compare: with or without RPPS.
 - Whether to recompute the RREO balance under one rule: the Annex 6 rules also changed in 2024 and 2025.
 - Units that publish paid expenditure without intra-budgetary amounts after 2022: Rio de Janeiro 2023 and 2024,
   Amapá 2024.
-- Elimination of intra-budgetary flows in the GFS measure.
-- Cash or accrual basis for the GFS measure.
