@@ -54,6 +54,11 @@ its consequence.
 - Automatic classifications are treated as hypotheses until validated.
 - Raw data, credentials and third-party documents are not committed.
 
+## Web application
+
+`web/start.sh` opens a local page with what was collected, the data dictionary and the
+open questions of the codebook. See [web/README.md](web/README.md).
+
 ## Authors
 
 - Eduardo P. Lima

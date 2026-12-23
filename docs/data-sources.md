@@ -33,7 +33,7 @@ The primary balance matches exactly in RS and differs in RN, only in carry-overs
 
 - `msc_orcamentaria` has account (9 digits), revenue nature, expenditure nature (8 digits), function,
   subfunction, source, branch/body, carry-over year, balance type, D/C sign and period.
-- `educacao_saude` is always null in the two states. `complemento_fonte` is returned but is not in the spec.
+- `educacao_saude` is always null in the two states; over 2021-2025 it is filled only in 2021, in 20 units. `complemento_fonte` is returned but is not in the spec.
 - **There is no description in the records.** It must be joined from the 2023 MSC layout (Annex II of
   Portaria STN 642/2019), which has the chart of accounts, ND, NR, source and branch tables. File:
   https://thot-arquivos.tesouro.gov.br/publicacao-anexo/29893 (zip with the years 2017-2024, linked from
