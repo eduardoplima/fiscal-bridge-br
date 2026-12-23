@@ -30,12 +30,13 @@ for e in ("msc_orcamentaria", "msc_patrimonial", "msc_controle"):
         count(distinct (cod_ibge, exercicio, classe_conta)), count(*) filter (mes_referencia <> 12)
         from '{I}/msc_classes/{e}/*.parquet'"""))
 
+# Decimal, not float: float sums change with the order in which the threads finish.
 t = duckdb.sql(f"""
-with a as (select exercicio y, cod_ibge uf, classe_conta c, valor, natureza_conta dc from read_parquet(
+with a as (select exercicio y, cod_ibge uf, classe_conta c, valor::decimal(18, 2) valor, natureza_conta dc from read_parquet(
              ['{I}/msc_classes/*/*.parquet', '{I}/msc/*/*/*.parquet'], union_by_name = true)),
 g as (select y, uf, case when c <= 4 then '1-4' when c <= 6 then '5-6' else '7-8' end grp,
         sum(case dc when 'D' then valor else -valor end) diff, sum(valor) filter (dc = 'D') debits from a group by all)
-select y as year, uf, grp as classes, round(debits, 2) debits, round(diff, 2) debits_minus_credits
+select y as year, uf, grp as classes, debits, diff as debits_minus_credits
 from g order by all""")
 t.write_csv(str(DATA / "derived" / "double_entry_check.csv"))
 print("double entry: year, classes, units, balanced (< BRL 1), largest gap")
