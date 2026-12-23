@@ -1,0 +1,16 @@
+[project]
+name = "fiscal-bridge-web"
+version = "0.1.0"
+description = "Local API over the files in data/ and codebook/"
+requires-python = ">=3.12"
+dependencies = ["duckdb>=1.4", "fastapi>=0.115", "pydantic-settings>=2.6", "uvicorn>=0.32"]
+
+[dependency-groups]
+dev = ["httpx", "pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
