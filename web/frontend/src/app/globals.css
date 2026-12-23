@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+}
+
+/* chart-1 and chart-2 were validated for colour blindness on these card colours. */
+:root {
+  color-scheme: light;
+  --background: #f7f8fa;
+  --foreground: #1a2230;
+  --card: #ffffff;
+  --card-foreground: #1a2230;
+  --popover: #ffffff;
+  --popover-foreground: #1a2230;
+  --primary: #1b64be;
+  --primary-foreground: #ffffff;
+  --secondary: #e4eefb;
+  --secondary-foreground: #173a68;
+  --muted: #eef1f5;
+  --muted-foreground: #596475;
+  --accent: #dde9f9;
+  --accent-foreground: #173a68;
+  --destructive: #c02f30;
+  --border: #dde2e9;
+  --input: #cbd3dd;
+  --ring: rgb(27 100 190 / 0.5);
+  --radius: 0.5rem;
+  --chart-1: #257de0;
+  --chart-2: #f47230;
+  --brand-dark: #16263d;
+  --brand-accent: #f47230;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #10161f;
+  --foreground: #eef2f7;
+  --card: #18202c;
+  --card-foreground: #eef2f7;
+  --popover: #1e2836;
+  --popover-foreground: #eef2f7;
+  --primary: #6aabf1;
+  --primary-foreground: #0d1825;
+  --secondary: #23344b;
+  --secondary-foreground: #eef2f7;
+  --muted: #222c3a;
+  --muted-foreground: #a3afbf;
+  --accent: #263a54;
+  --accent-foreground: #eef2f7;
+  --destructive: #f08182;
+  --border: #2c3746;
+  --input: #3a4758;
+  --ring: rgb(106 171 241 / 0.6);
+  --chart-1: #338ced;
+  --chart-2: #e76624;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+}
+
+[data-slot="tabs-list"] [data-slot="tabs-trigger"]::after {
+  background-color: var(--primary);
+}
