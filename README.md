@@ -3,7 +3,8 @@
 Bridging micro and macro public-sector accounting in Brazil: from government
 accounts (PCASP/Siconfi) to Government Finance Statistics (GFSM 2014).
 
-> **Status:** early stage. No results yet.
+> **Status:** on hold since 2026-12-24. The project is changing direction; the new topic depends on the
+> [literature review](docs/literature-review.md). The text below describes the work done until then.
 
 ## Research questions
 
@@ -59,10 +60,9 @@ its consequence.
 `web/start.sh` opens a local page with what was collected, the data dictionary and the
 open questions of the codebook. See [web/README.md](web/README.md).
 
-## Authors
+## Author
 
 - Eduardo P. Lima
-- Ana Clara de Miranda
 
 ## License
 

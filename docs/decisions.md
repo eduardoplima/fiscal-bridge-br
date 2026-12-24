@@ -1,5 +1,14 @@
 # Decisions
 
+## 2026-12-24: new direction, single author
+
+Decided by Eduardo.
+
+- The project moved away from Ana Clara de Miranda's field, so Eduardo continues alone.
+- The next paper follows the line of LeNER-Br, LexCare.br and decicontas.br. Its topic stays open until the literature
+  review is done: `docs/literature-review.md`.
+- The RREO-GFS reconciliation stops here. Its code, data and documents are kept unchanged.
+
 ## 2026-12-23: basis of the GFS measure
 
 Agreed by Eduardo. These start the codebook.
