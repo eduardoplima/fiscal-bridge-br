@@ -31,58 +31,39 @@ PAUSE = 1.1  # OpenAlex accepts one long boolean search per second
 PAGE = 100
 
 NLP = ["natural language processing", "text classification", "text mining", "named entity recognition",
-       "information extraction", "language model", "language models", "BERT", "neural network", "neural networks"]
-SPENDING = ["public procurement", "government procurement", "public spending", "public expenditure",
-            "public expenditures", "public expenses", "government spending", "government expenditure",
-            "public contracts", "bidding documents", "bidding notices", "public bidding", "court of accounts",
-            "courts of accounts", "audit court", "audit courts", "government accounting", "public sector accounting"]
-RESOURCE = ["dataset", "corpus", "benchmark", "annotated", "annotation", "labeled"]
-BRAZIL = ["Portuguese", "Brazil", "Brazilian"]
-LEGAL = ["legal", "judicial", "legislative", "governmental", "government", "public sector"]
-CODING = ["chart of accounts", "account classification", "transaction classification", "expense classification",
-          "expenditure classification", "ledger accounts", "occupation coding", "commodity classification",
-          "tariff classification", "Harmonized System"]
-INFERENCE = ["prediction-powered inference", "design-based supervised learning", "misclassification bias",
-             "measurement error"]
-MACHINE_LABELS = ["language model", "language models", "text classification", "automated annotation", "text as data"]
+       "information extraction", "language model", "language models", "BERT", "machine learning"]
+COURTS = ["court of accounts", "courts of accounts", "audit court", "audit courts", "court of auditors",
+          "supreme audit institution", "supreme audit institutions", "Tribunal de Contas", "Tribunais de Contas"]
+EXPENDITURE = ["public expenditure", "public expenditures", "public spending", "public expenses",
+               "government expenditure", "government expenditures", "government spending", "personnel expenditure",
+               "personnel expenses", "budget execution"]
+BRAZIL = ["Brazil", "Brazilian", "Portuguese"]
 
 # Each string is a list of blocks joined by AND; the terms of a block are joined by OR.
 STRINGS = {
-    "S1": ("Core: NLP on public spending and external audit", [NLP, SPENDING, RESOURCE + BRAZIL]),
-    "S2": ("Family: legal and governmental resources in Portuguese", [NLP, LEGAL, BRAZIL, RESOURCE]),
-    "S3": ("Satellite: automatic coding of short descriptions", [NLP, CODING]),
-    "S4": ("Satellite: statistical inference with machine labels", [INFERENCE, MACHINE_LABELS]),
+    "S1": ("Courts of accounts: any text processing in external audit", [NLP, COURTS]),
+    "S2": ("Public expenditure in Brazil", [NLP, EXPENDITURE, BRAZIL]),
 }
 
 # For the SBC library (SOL), BDTD and the CAPES catalogue, whose search forms take short expressions.
+METHODS_PT = ('("processamento de linguagem natural" OR "classificação de textos" OR "mineração de textos" '
+              'OR "aprendizado de máquina" OR "modelos de linguagem")')
 PORTUGUESE = [
-    '("processamento de linguagem natural" OR "classificação de textos" OR "entidades nomeadas") '
-    'AND ("gasto público" OR "despesa pública" OR "despesas públicas" OR empenho OR empenhos)',
-    '("processamento de linguagem natural" OR "classificação de textos" OR "entidades nomeadas") '
-    'AND ("tribunal de contas" OR "tribunais de contas" OR licitação OR licitações)',
-    '("aprendizado de máquina" OR "modelos de linguagem") AND ("despesa de pessoal" OR "notas de empenho")',
+    METHODS_PT + ' AND ("tribunal de contas" OR "tribunais de contas")',
+    METHODS_PT + ' AND ("despesa pública" OR "despesas públicas" OR "gasto público" OR "gastos públicos" '
+                 'OR "despesa de pessoal" OR "nota de empenho" OR "notas de empenho")',
 ]
 
-# Known papers, by OpenAlex identifier, with the string expected to find each one.
+# Known papers on the topic, by OpenAlex identifier, with the string expected to find each one.
 SEEDS = {
-    "W2888185184": ("LeNER-Br", "S2"),
-    "W4226057607": ("UlyssesNER-Br", "S2"),
-    "W4378942212": ("CDJUR-BR", "S2"),
-    "W7123775866": ("LexCare.br", "S2"),
-    "W4406941547": ("GovBERT-BR", "S2"),
     "W7247641385": ("decicontas.br", "S1"),
     "W4414578095": ("JurisTCU", "S1"),
-    "W7216486167": ("LiPSet", "S1"),
-    "W4405175775": ("BidCorpus", "S1"),
-    "W7133509638": ("HelBERT", "S1"),
     "W4382052183": ("COVID-19 expenses, TCE/PI", "S1"),
-    "W7222012742": ("Descriptive sufficiency of liquidation records", "S1"),
     "W4385485116": ("Auditing personnel expenses, TCM-GO", "S1"),
     "W7120383032": ("Personnel expenses, UFG dissertation", "S1"),
-    "W7203820495": ("Semi-supervised, public expenditure", "S1"),
-    "W3009032774": ("Purpose of public spending", "S1"),
-    "W4388520288": ("Prediction-powered inference", "S4"),
-    "W7133232943": ("Design-based supervised learning", "S4"),
+    "W7203820495": ("Semi-supervised, public expenditure", "S2"),
+    "W7222012742": ("Descriptive sufficiency of liquidation records", "S2"),
+    "W3009032774": ("Purpose of public spending", "S2"),
 }
 
 

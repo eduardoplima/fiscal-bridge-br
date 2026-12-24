@@ -16,23 +16,25 @@ is not fixed.** The review may change the task, the text or the question. The st
 
 ## Order of work
 
-1. **S1, the core:** screen every record.
-2. **S2, the family:** screen every record; mark those already in the earlier mapping.
-3. **S3 and S4, the satellites:** read the first 50 by relevance and stop. They supply methods and may change the
-   direction.
-4. **In Portuguese:** SOL, BDTD and CAPES. Dissertations matter here: one of the closest works is one.
-5. **One round of citations**, backward and forward, from the papers judged closest.
+The topic is **public expenditure, preferably with courts of accounts**. The strings were narrowed on 2026-12-24 at
+Eduardo's request: the first version also covered procurement in any country, legal corpora, coding of short texts and
+statistical inference.
+
+1. **S1, courts of accounts:** screen every record.
+2. **S2, public expenditure in Brazil:** screen every record.
+3. **In Portuguese:** SOL, BDTD and CAPES. Dissertations matter here: one of the closest works is one.
+4. **One round of citations**, backward and forward, from the papers judged closest. The legal corpora (LeNER-Br and
+   its family) come from the earlier mapping, and statistical methods from citations; neither needs a string.
 
 Export BibTeX to `data/raw/literature/` (not committed), one file per database and string, such as `scopus_S1.bib`.
 Record the date of each search and the number of records.
 
 ## Criteria
 
-Include: studies that process texts of public spending, procurement or external audit; annotated resources in legal
-or governmental Portuguese; for S3 and S4, methods that could be applied to such texts.
+Include: studies that process texts of public expenditure or of external audit.
 
 Exclude: duplicates; before 2015; fewer than four pages; languages other than English, Portuguese and Spanish;
-studies without text processing; auctions and bidding strategies.
+studies without text processing.
 
 Two changes from the earlier protocol: preprints and dissertations are accepted, marked as such; reviews are kept
 aside as a source of citations.
@@ -44,7 +46,7 @@ agreement; models; metric; uncertainty; data link and licence; relation to the L
 
 ## When the paper is decided
 
-After S1 is read, write down the answers to question 5, with the studies that support each one. Only then choose the
+After S1 and S2 are read, write down the answers to question 5, with the studies that support each one. Only then choose the
 task (NER, classification or both), the text and the title. A gap counts only if no study found covers it, and the
 paper must say where it was looked for.
 
@@ -61,6 +63,8 @@ Known from their abstracts, and HelBERT only from a search summary; none was rea
 | [Purpose of public spending, 2019](https://doi.org/10.1109/icmla.2019.00049) | Expenditure by purpose, to find omitted records |
 | [BidCorpus, 2024](https://doi.org/10.1016/j.dib.2024.111202), [LiPSet, 2024](https://journals-sol.sbc.org.br/index.php/jidm/article/view/3460) | Public datasets of bidding documents |
 | [HelBERT, 2026](https://doi.org/10.5753/jbcs.2026.5511) | Encoder trained on procurement texts |
+
+BidCorpus, LiPSet and HelBERT are about procurement, which the strings do not target; they are kept from here.
 
 The first two rows cover much of an idea considered here: finding personnel cost recorded under other codes.
 
