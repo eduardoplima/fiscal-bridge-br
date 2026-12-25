@@ -1,5 +1,16 @@
 # Decisions
 
+## 2026-12-25: pilot of 2024, SIAI against Siconfi
+
+Decided by Eduardo, as an exception to the rule of collecting nothing before the review.
+
+- Question: does the same municipal expenditure tell the same story to the court of accounts and to the Treasury?
+- Sources: commitments sent to TCE/RN (SIAI, Annex 14) and the annual accounts in Siconfi (DCA, Annex I-D), for the
+  167 municipalities of RN, by group and element of expenditure. Counts and totals only, no text and no model.
+- The pilot decides whether there is a divergence worth explaining. The direction of the paper stays open.
+- A divergence is not evidence of error or intent: scope, period and duplicated files come first.
+- Eduardo states that he has the authorisation of TCE/RN to use the data.
+
 ## 2026-12-24: new direction, single author
 
 Decided by Eduardo.
