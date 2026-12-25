@@ -36,12 +36,11 @@ class CompareTest(unittest.TestCase):
         self.assertEqual(group, {("1", "committed"): 5})
         self.assertEqual(element, {("1", "90", "11", "committed"): 5})
 
-    def test_moves_personnel_only_when_nearly_all_is_outside_group_1(self):
-        def total(one, three):
-            return {("A", "1", "90", "11", "committed"): one, ("A", "3", "90", "11", "committed"): three,
-                    ("A", "3", "90", "39", "committed"): 500}
-        self.assertEqual(personnel_in_group_3(total(1, 99), "A", "committed"), 99)
-        self.assertEqual(personnel_in_group_3(total(60, 40), "A", "committed"), 0)
+    def test_moves_only_personnel_elements_of_group_3(self):
+        total = {("A", "1", "90", "11", "committed"): 60, ("A", "3", "90", "11", "committed"): 40,
+                 ("A", "3", "90", "04", "committed"): 7, ("A", "3", "90", "39", "committed"): 500,
+                 ("B", "3", "90", "11", "committed"): 9, ("A", "3", "90", "11", "liquidated"): 3}
+        self.assertEqual(personnel_in_group_3(total, "A", "committed"), 40)
 
     def test_gap(self):
         self.assertAlmostEqual(gap(90, 100), -0.1)

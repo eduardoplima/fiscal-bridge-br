@@ -7,6 +7,7 @@ Decided by Eduardo, as an exception to the rule of collecting nothing before the
 - Question: does the same municipal expenditure tell the same story to the court of accounts and to the Treasury?
 - Sources: commitments sent to TCE/RN (SIAI, Annex 14) and the annual accounts in Siconfi (DCA, Annex I-D), for the
   167 municipalities of RN, by group and element of expenditure. Counts and totals only, no text and no model.
+- Extended to 2023 and 2025 on the same day, by Eduardo.
 - The pilot decides whether there is a divergence worth explaining. The direction of the paper stays open.
 - A divergence is not evidence of error or intent: scope, period and duplicated files come first.
 - Eduardo states that he has the authorisation of TCE/RN to use the data.

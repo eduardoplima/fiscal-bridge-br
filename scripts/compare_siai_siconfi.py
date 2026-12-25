@@ -1,14 +1,15 @@
-"""Pilot 2024: municipal expenditure sent to TCE/RN (SIAI) against the annual accounts in Siconfi (DCA, Annex I-D).
+"""Pilot, 2023-2025: municipal expenditure sent to TCE/RN (SIAI) against the annual accounts in Siconfi (DCA, Annex I-D).
 
-Usage: python3 scripts/compare_siai_siconfi.py
-Reads the cached DCA and the SIAI totals in data/raw/tce/pilot2024_*.csv (not in Git; the queries are kept beside them).
-Writes data/interim/pilot2024_{group,element}.csv, by municipality, which Git ignores, and prints a summary.
+Usage: python3 scripts/compare_siai_siconfi.py [YEAR]... (default 2024)
+Reads the cached DCA and the SIAI totals in data/raw/tce/pilotYEAR_*.csv (not in Git; the queries are kept beside them).
+Writes data/interim/pilotYEAR_{group,element}.csv, by municipality, which Git ignores, and prints a summary.
 Net commitments = commitments + reinforcements - cancellations; net liquidation = liquidations - cancellations.
 A divergence is a difference between two reports. It is not evidence of error or intent.
 """
 import csv
 import re
 import statistics
+import sys
 import unicodedata
 from collections import defaultdict
 from pathlib import Path
@@ -25,7 +26,8 @@ GROUPS = {"1": "personnel", "2": "interest", "3": "other current", "4": "investm
           "6": "debt repayment"}
 
 
-PERSONNEL = {"01", "03", "04", "11", "13", "16"}  # elements of personnel cost, used only for the sensitivity test
+# Elements of personnel cost that the DCA of RN never shows in group 3 in 2023-2025. Element 04 is left out: it does appear.
+PERSONNEL = {"01", "03", "11", "13", "16"}
 ALIAS = {"ASSU": "ACU"}  # spelling in SIAI -> spelling in Siconfi
 
 
@@ -74,10 +76,8 @@ def gap(siai, dca):
 
 
 def personnel_in_group_3(siai, city, stage):
-    """Amount to move from group 3 to 1, only where over 90% of the personnel elements are outside group 1."""
-    amount = {g: sum(v for k, v in siai.items() if k[0] == city and k[1] == g and k[3] in PERSONNEL and k[4] == stage)
-              for g in ("1", "3")}
-    return amount["3"] if amount["3"] > 0.9 * (amount["1"] + amount["3"]) else 0.0
+    """Amount under group 3 in elements that belong to personnel, for the reclassification test."""
+    return sum(v for k, v in siai.items() if k[0] == city and k[1] == "3" and k[3] in PERSONNEL and k[4] == stage)
 
 
 def write(path, header, rows):
@@ -87,16 +87,17 @@ def write(path, header, rows):
         w.writerows(rows)
 
 
-def main():
-    rows = [r for p in sorted(TCE.glob("pilot2024_*.csv")) for r in csv.DictReader(open(p, encoding="utf-8"))]
+def main(year):
+    rows = [r for p in sorted(TCE.glob(f"pilot{year}_*.csv")) for r in csv.DictReader(open(p, encoding="utf-8"))]
     cities = {normalise(x["ente"]): x["cod_ibge"] for x in fetch_all("entes") if x["uf"] == "RN" and x["esfera"] == "M"}
     siai, everything = siai_totals(rows), siai_totals(rows, current_only=False)
     names = {k[0] for k in siai}
+    print("\n#####", year)
     print("cities: Siconfi", len(cities), "SIAI", len(names), "| only SIAI", sorted(names - set(cities)),
           "| only Siconfi", sorted(set(cities) - names))
     by_group, by_element, missing = [], [], []
     for city, ibge in sorted(cities.items()):
-        group, element = dca_totals(fetch_all("dca", an_exercicio=2024, no_anexo="DCA-Anexo I-D", id_ente=ibge))
+        group, element = dca_totals(fetch_all("dca", an_exercicio=year, no_anexo="DCA-Anexo I-D", id_ente=ibge))
         if not group:
             missing.append(city)
             continue
@@ -109,8 +110,8 @@ def main():
             for g, m, e in sorted(keys, key=str):
                 by_element.append([city, stage, g, m, e, round(siai.get((city, g, m, e, stage), 0), 2),
                                    round(element.get((g, m, e, stage), 0), 2)])
-    write(OUT / "pilot2024_group.csv", ["city", "stage", "group", "siai", "siai_all_files", "dca"], by_group)
-    write(OUT / "pilot2024_element.csv", ["city", "stage", "group", "modality", "element", "siai", "dca"], by_element)
+    write(OUT / f"pilot{year}_group.csv", ["city", "stage", "group", "siai", "siai_all_files", "dca"], by_group)
+    write(OUT / f"pilot{year}_element.csv", ["city", "stage", "group", "modality", "element", "siai", "dca"], by_element)
     print("without DCA:", len(missing), missing)
     for stage in ("committed", "liquidated"):
         print("\n==", stage, "(BRL million; relative gap = SIAI/DCA - 1)")
@@ -129,10 +130,10 @@ def main():
         moved = {c: personnel_in_group_3(siai, c, stage) for c in {r[0] for r in by_group}}
         pairs = [(r[3] + moved[r[0]], r[5]) for r in by_group if r[1] == stage and r[2] == "1"]
         gaps = [gap(*p) for p in pairs if p[1]]
-        print(f"personnel after moving group 3 to 1 in {sum(v > 0 for v in moved.values())} cities "
-              f"(BRL {sum(moved.values())/1e6:.1f} m): gap {gap(sum(p[0] for p in pairs), sum(p[1] for p in pairs)):+.1%}, "
+        print(f"personnel after moving its elements from group 3 to 1 (BRL {sum(moved.values())/1e6:.1f} m): gap {gap(sum(p[0] for p in pairs), sum(p[1] for p in pairs)):+.1%}, "
               f"within 1/5/10%: {[sum(abs(x) <= t for x in gaps) for t in (0.01, 0.05, 0.10)]} of {len(gaps)}")
 
 
 if __name__ == "__main__":
-    main()
+    for y in sys.argv[1:] or ["2024"]:
+        main(int(y))
