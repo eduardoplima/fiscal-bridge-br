@@ -3,8 +3,8 @@
 Bridging micro and macro public-sector accounting in Brazil: from government
 accounts (PCASP/Siconfi) to Government Finance Statistics (GFSM 2014).
 
-> **Status:** on hold since 2026-12-24. The project is changing direction; the new topic depends on the
-> [literature review](docs/literature-review.md). The text below describes the work done until then.
+> **Status:** on hold since 2026-12-24. The new work compares municipal expenditure reported to
+> the court of accounts and to the Treasury: see [decisions](docs/decisions.md). The text below describes the work done until then.
 
 ## Research questions
 

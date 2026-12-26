@@ -1,0 +1,47 @@
+import random
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+from annotation_sample import draw, mask
+
+
+class DrawTest(unittest.TestCase):
+    amounts = {"big": 1000.0, "zero": 0.0, "negative": -5.0, **{f"s{i}": 1.0 + i % 7 for i in range(100)}}
+
+    def test_size_certainty_and_exclusions(self):
+        for seed in range(50):
+            s = draw(self.amounts, 10, random.Random(seed))
+            self.assertEqual(len(s), 10)
+            self.assertEqual(s["big"], 1.0)
+            self.assertFalse({"zero", "negative"} & set(s))
+            self.assertTrue(all(0 < p <= 1 for p in s.values()))
+
+    def test_weighted_total_equals_the_population(self):
+        s = draw(self.amounts, 10, random.Random(1))
+        self.assertAlmostEqual(sum(self.amounts[k] / p for k, p in s.items()),
+                               sum(v for v in self.amounts.values() if v > 0))
+
+    def test_inclusion_follows_the_probability(self):
+        runs = [draw(self.amounts, 10, random.Random(i)) for i in range(4000)]
+        small = {k: v for k, v in self.amounts.items() if k.startswith("s")}
+        for k in ("s0", "s6"):
+            expected = 9 * small[k] / sum(small.values())
+            self.assertAlmostEqual(sum(k in r for r in runs) / 4000, expected, delta=0.03)
+
+    def test_takes_everything_when_the_frame_is_small(self):
+        self.assertEqual(draw({"a": 1.0, "b": 9.0}, 5, random.Random(0)), {"a": 1.0, "b": 1.0})
+
+
+class MaskTest(unittest.TestCase):
+    def test_cpf_is_masked_and_other_numbers_stay(self):
+        self.assertEqual(mask("CPF 123.456.789-09  ref"), "CPF [CPF] ref")
+        self.assertEqual(mask("12345678909"), "[CPF]")
+        for text in ("CNPJ 12.345.678/0001-95", "12345678000195", "processo 123/2024", "R$ 1.234.567,89"):
+            self.assertEqual(mask(text), text)
+        self.assertEqual(mask(None), "")
+
+
+if __name__ == "__main__":
+    unittest.main()
