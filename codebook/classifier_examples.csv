@@ -1,0 +1,13 @@
+text,creditor_type,budget_function,object,activity
+Texto fictício: plantões de enfermagem na unidade mista durante o mês de março.,PF,SAÚDE,mão de obra,atividade típica
+Texto fictício: fornecimento de postos de vigilância desarmada para os prédios da prefeitura.,PJ,ADMINISTRAÇÃO,mão de obra,atividade de apoio
+Texto fictício: disponibilização de mão de obra terceirizada para atender à secretaria.,PJ,ADMINISTRAÇÃO,mão de obra,não dá para saber
+Texto fictício: varrição manual de ruas e capina de canteiros.,PJ,URBANISMO,mão de obra,atividade de apoio
+Texto fictício: apresentação musical na festa do padroeiro.,PJ,CULTURA,serviço com entrega,
+Texto fictício: coleta e transporte de lixo domiciliar até o aterro.,PJ,SANEAMENTO,serviço com entrega,
+Texto fictício: conserto do motor do ônibus escolar com troca de peças.,PJ,EDUCAÇÃO,serviço com entrega,
+Texto fictício: locação de tendas e palco para evento.,PJ,CULTURA,serviço com entrega,
+Texto fictício: aluguel de imóvel para funcionamento da creche.,PF,EDUCAÇÃO,não é serviço,
+Texto fictício: tarifa bancária referente ao mês de maio.,PJ,ADMINISTRAÇÃO,não é serviço,
+Texto fictício: serviços prestados à secretaria de saúde conforme contrato.,PJ,SAÚDE,texto insuficiente,
+Texto fictício: serviços de limpeza urbana conforme contrato.,PJ,URBANISMO,texto insuficiente,

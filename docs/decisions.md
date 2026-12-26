@@ -1,5 +1,17 @@
 # Decisions
 
+## 2026-12-26: one annotator, one model, a second sample
+
+Decided by Eduardo. It replaces the blind second reading and the second annotator in the entries below.
+
+- No second reading and no second annotator. The paper states that agreement and consistency were not measured.
+- One language model, DeepSeek-V4-Flash on Azure AI Foundry, and one keyword rule. No BERT.
+- The model classifies a second sample of 5,000 commitments instead of all of them: less text leaves the machine, for a
+  small loss of precision.
+- The first 30 items may be used to write the prompt; the other 270 evaluate both classifiers. The keyword rule follows
+  the annotation guide, but it was written after counts of labels by keyword had been seen on all the items, so its
+  result may be somewhat optimistic.
+
 ## 2026-12-26: the abstract uses the 300 items
 
 Decided by Eduardo, after seeing both estimates. It replaces the choice of the first 100, made before any estimate.
