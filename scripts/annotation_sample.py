@@ -24,6 +24,7 @@ TEMPLATE, QUERY, TEXTS = (TCE / f"annotation2024_text{x}" for x in (".template.s
 ITEMS, LABELS = TCE / "annotation2024_items.csv", TCE / "annotation2024_labels.csv"
 SEED = 2024
 SIZES = {"36": 60, "37": 40, "39": 200}  # natural persons, hired labour, legal entities
+TARGET = 0.05  # margin of error set on 2026-12-26 (docs/decisions.md)
 # 11 digits, with or without the CPF punctuation, not inside a longer number
 CPF = re.compile(r"(?<![\d./-])\d{3}[. ]?\d{3}[. ]?\d{3}[- ]?\d{2}(?!\d)")
 
@@ -125,6 +126,14 @@ def margin(amounts, counts, variance=0.25):
     return 1.96 * math.sqrt(sum((v / total) ** 2 * variance / counts[e] for e, v in amounts.items()))
 
 
+def extra_items(amounts, counts, element, target):
+    """Items to add to one element so that the worst-case margin meets the target."""
+    extra = 0
+    while margin(amounts, {**counts, element: counts[element] + extra}) > target:
+        extra += 1
+    return extra
+
+
 def show_margin():
     amounts = dict.fromkeys(SIZES, 0.0)
     for r in csv.DictReader(open(FRAME, encoding="utf-8")):
@@ -135,6 +144,9 @@ def show_margin():
         m = margin(amounts, counts)
         print(f"{n} items: +/-{m:.1%} of the amount, BRL {m * sum(amounts.values()) / 1e6:.0f} m; by element",
               {e: f"{margin({e: 1}, counts):.1%}" for e in SIZES})
+    print(f"target +/-{TARGET:.0%}, BRL {TARGET * sum(amounts.values()) / 1e6:.0f} m: labels alone need "
+          f"{extra_items(amounts, SIZES, '39', TARGET)} more items of element 39; with a model, the {sum(SIZES.values())} "
+          f"items are enough if its error is up to {0.25 * (TARGET / margin(amounts, SIZES)) ** 2:.1%} of the amount")
 
 
 if __name__ == "__main__":

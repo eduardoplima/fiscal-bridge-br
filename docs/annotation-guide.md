@@ -6,8 +6,8 @@ the first 70 items. Items labelled before them are to be reviewed where the labe
 Annotation is done in the local web application, screen "Anotação" (`web/start.sh`). The annotator sees the text, the
 type of creditor (PF or PJ), the name of a legal entity and the budget function. Element, municipality and amount are
 hidden, although some texts name the municipality. The definition of each value is in `codebook/annotation_labels.csv`,
-which the screen shows beside the option; its purpose, examples
-and cautions are in the same file and in the panel "Guia das categorias". Read only what is on the screen, and do not ask a model.
+which the screen shows beside the option; its purpose, examples and cautions are in the same file and in the panel "Guia
+das categorias". Read only what is on the screen, and do not ask a model.
 
 | Column | Values | Question |
 |---|---|---|

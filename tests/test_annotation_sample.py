@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-from annotation_sample import draw, items, margin, mask, refuse_if_annotated
+from annotation_sample import draw, extra_items, items, margin, mask, refuse_if_annotated
 
 
 class MarginTest(unittest.TestCase):
@@ -14,6 +14,12 @@ class MarginTest(unittest.TestCase):
 
     def test_strata_weigh_by_amount(self):
         self.assertAlmostEqual(margin({"a": 3, "b": 1}, {"a": 100, "b": 100}), 0.098 * (0.75**2 + 0.25**2) ** 0.5)
+
+
+class ExtraItemsTest(unittest.TestCase):
+    def test_reaches_the_target_and_not_more(self):
+        self.assertEqual(extra_items({"a": 1}, {"a": 300}, "a", 0.05), 85)  # 385 is the textbook size for 5%
+        self.assertEqual(extra_items({"a": 1}, {"a": 400}, "a", 0.05), 0)
 
 
 class DrawTest(unittest.TestCase):

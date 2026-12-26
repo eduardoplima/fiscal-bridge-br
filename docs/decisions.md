@@ -1,5 +1,18 @@
 # Decisions
 
+## 2026-12-26: target precision and stopping rule of the annotation
+
+Decided by Eduardo, with 79 items labelled and before any estimate of the amount.
+
+- Target: 95% margin of 5 points of the amount of elements 36, 37 and 39 in 2024, for the share with text of labour.
+  It is a usual margin and is smaller, in BRL, than the amount declared in element 34.
+- Eduardo labels the 300 items. One language model classifies all the commitments, and the labels correct its error.
+- If the margin of the corrected estimate is above 5 points, 116 more items of element 39 are drawn and labelled, 416 in
+  total, which meets the target without a model. Only the margin decides, never the value of the estimate.
+- The items used to write the prompt do not evaluate the model.
+- The 300 were drawn before this target was set; the paper says so. The abstract uses the first 100, with their margin.
+- Sizes and margins: `python3 scripts/annotation_sample.py margin`. Worst case (share of 50%), normal approximation.
+
 ## 2026-12-26: design of the paper on controls
 
 Decided by Eduardo.
