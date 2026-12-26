@@ -87,7 +87,18 @@ def settings(tmp_path: Path) -> Settings:
     write_csv(book / "rules.csv", [
         {"type": "revenue", "pattern": "11", "gfs": "11", "alternative": "", "source": "s", "note": ""},
         {"type": "revenue", "pattern": "1399", "gfs": "14", "alternative": "33", "source": "s", "note": "n"}])
-    return Settings(data_dir=data, codebook_dir=book, decisions_file=book / "decisions.csv")
+    write_csv(book / "annotation_labels.csv", [
+        {"field": "object", "value": "mão de obra", "key": "1", "definition": "d"},
+        {"field": "object", "value": "não é serviço", "key": "2", "definition": "d"},
+        {"field": "activity", "value": "atividade típica", "key": "q", "definition": "d"}])
+    write_csv(data / "items.csv", [
+        {"item": n, "text": t, "creditor_type": "PJ", "creditor_name": "Coop", "budget_function": "Saúde"}
+        for n, t in ((1, "Plantões médicos na atenção básica"), (2, "Aquisição de papel " * 20), (3, "Médico"))])
+    # what must never reach the annotator
+    write_csv(data / "annotation2024_key.csv", [{"item": 1, "city": "SECRET CITY", "element": "39", "net_amount": 987654}])
+    return Settings(data_dir=data, codebook_dir=book, decisions_file=book / "decisions.csv",
+                    annotation_items_file=data / "items.csv", annotation_labels_file=data / "labels.csv",
+                    annotator="Test")
 
 
 @pytest.fixture
