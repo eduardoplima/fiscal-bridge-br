@@ -1,69 +1,171 @@
 # fiscal-bridge-br
 
-Bridging micro and macro public-sector accounting in Brazil: from government
-accounts (PCASP/Siconfi) to Government Finance Statistics (GFSM 2014).
+**What can each control see? Classification reliability from municipal commitments to fiscal statistics.**
 
-> **Status:** on hold since 2026-12-24. The new work compares municipal expenditure reported to
-> the court of accounts and to the Treasury: see [decisions](docs/decisions.md). The text below describes the work done until then.
+Research code for a paper in preparation for the Biennial CIGAR Conference 2027 (Rome). It measures how far the
+classification of municipal accounting records in Brazil supports fiscal statistics, and which errors each level of
+control is able to detect.
 
-## Research questions
+> **Status, December 2026:** work in progress. The results are preliminary, rest on one annotator and are not peer
+> reviewed. Current draft: [abstract](docs/abstract.md).
 
-1. How accurately can public-sector accounts be mapped to GFS categories, and
-   what is the classification error in monetary terms (BRL)?
-2. How far does a GFS-based primary balance differ from the one Brazilian states
-   report under the Fiscal Responsibility Law (LRF), and which categories explain
-   the gap?
-3. Does the change of measure alter the fiscal diagnosis of the states: the sign of
-   the balance (surplus or deficit) and their ranking?
+## The problem
 
-The second question is the core of the paper. The first is its method, and the third
-its consequence.
+Fiscal statistics are built from records that governments classify themselves. Each payment gets a code: personnel,
+third-party services, investment. If the code is wrong, the total is still right, so a check of totals finds nothing.
 
-## Approach
+Labour is where this matters most. Brazil's Fiscal Responsibility Law (Complementary Law 101/2000) limits personnel
+expenditure, and its article 18, § 1º, also counts the outsourcing that replaces public servants. A contract for labour
+recorded as an ordinary service stays outside that figure.
 
-1. **Collect** state-level accounting data (Matriz de Saldos Contábeis, MSC) and
-   reported primary balances (RREO) from Siconfi.
-2. **Classify** accounts into GFS categories, comparing code-based rules, TF-IDF,
-   embeddings, a fine-tuned Portuguese BERT and an LLM.
-3. **Validate** against a manually annotated sample, reporting per-category
-   metrics, inter-annotator agreement and value-weighted error.
-4. **Reconcile** the GFS-based and reported primary balances by state and year,
-   separating the gap by cause: classification, perimeter, intra-government flows and
-   accounting basis.
-5. **Compare** the diagnosis under both measures: changes of sign and of ranking, with
-   the classification error carried into the balances.
+**Question:** how far does the classification of municipal records support fiscal statistics, and which errors does each
+level of control see?
 
-## Scope
+| Control | Compares | Can see | Cannot see |
+|---|---|---|---|
+| Totals | total expenditure in two reports | missing expenditure | any exchange between codes |
+| Groups | personnel, other current, investment… | a wrong group | a wrong element in the right group |
+| Elements | the detailed code | a wrong element | the same error in both reports |
+| Text | what the commitment says was contracted | labour under a service code | what the text does not say |
 
-- **Units:** the 26 Brazilian states and the Federal District
-- **Period:** 2023 to 2025
-- **Out of scope:** municipalities, the determinants of the primary balance (left for
-  future research) and the estimation of GDP
+## Data
 
-## Data sources
+The study covers the 167 municipalities of Rio Grande do Norte (RN), 2023 to 2025. The texts are from 2024.
 
-| Source | Use |
+| Source | Content | Access |
+|---|---|---|
+| SIAI, court of accounts of RN (TCE/RN) | commitments: code, amount, text | restricted, used with authorisation; **not in this repository** |
+| [Siconfi](https://siconfi.tesouro.gov.br), National Treasury | annual accounts (DCA, Annex I-D) by group and element | public API |
+
+A *commitment* (*empenho*) is the act that reserves budget for an expense. Amounts are net: commitments plus
+reinforcements minus cancellations.
+
+## Method
+
+### 1. Comparison of the two reports
+
+The same expenditure is compared by municipality, group and element. A difference is not evidence of error or intent.
+Code: [`compare_siai_siconfi.py`](scripts/compare_siai_siconfi.py).
+
+### 2. Error-insertion experiment
+
+In real data nobody knows where all the errors are, so the misses of a control cannot be counted. The experiment
+inserts errors of known type and size in a copy of the data and counts the alarms.
+
+- **Errors:** omitted expenditure, wrong group, wrong element, and the same wrong group in both reports.
+- **Alarm:** the largest difference in a line, over total expenditure, calibrated on the natural differences of the
+  municipalities without the known error, for a fixed rate of false alarms.
+- **Result:** the smallest error detected in 80% of the cases, with a bootstrap interval over municipalities.
+- **Real case:** a group of municipalities that sends personnel elements in another group. It is kept out of the
+  calibration and used as a check.
+
+Code: [`detection_experiment.py`](scripts/detection_experiment.py). Results: [2023](docs/detection-2023.md),
+[2024](docs/detection-2024.md), [2025](docs/detection-2025.md).
+
+### 3. Reading the texts
+
+An error shared by both reports is invisible to any comparison. The text of the commitment may still show it.
+
+- **Sample:** 300 commitments of 2024 from three elements of third-party services (36, natural persons; 37, hired
+  labour; 39, legal entities), by monetary unit sampling within each element. Each real has the same chance of selection.
+- **Blind annotation:** the annotator sees the text, the creditor and the budget function, but not the code, the
+  municipality, the amount or any prediction of a model.
+- **Categories:** labour, service with a delivery, not a service, insufficient text. Labour also gets an activity: typical
+  of public service, support, or unknown. Rules: [annotation guide](docs/annotation-guide.md).
+- **Estimate:** labels are weighted by the inverse of the selection probability, which gives amounts in BRL with a 95%
+  interval. The minimum counts texts of labour; the maximum adds the insufficient texts.
+- **Precision:** the target is a margin of 5 points, with a stopping rule written before the first estimate. The first 100
+  items, a random part of the sample, support the abstract.
+
+Code: [`annotation_sample.py`](scripts/annotation_sample.py), [`estimate_labour.py`](scripts/estimate_labour.py).
+Results: [first 100 items](docs/labour-estimate-100.md).
+
+### 4. Planned for the full paper
+
+- One language model and a keyword rule applied to all the commitments, evaluated on the human labels, which also correct
+  the error of the model in the estimate. The keyword rule tells whether a model is needed at all.
+- A second annotator for part of the items, to measure agreement.
+- 30 to 40 commitments checked against the contract, to learn how often the text tells the truth.
+- Scenarios for the personnel limit of the law, in aggregate only.
+
+## Preliminary results
+
+Filled by [`render_abstract.py`](scripts/render_abstract.py) from the reports above.
+
+<!-- results:start -->
+
+| 2024, municipalities of RN | Result |
 |---|---|
-| [Siconfi](https://siconfi.tesouro.gov.br) (National Treasury) | MSC and RREO |
-| [Manual de Estatísticas Fiscais](https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/28680_1720938/Manual_Estatisticas_Fiscais.pdf) (National Treasury) | Example account-to-GFS mappings (Annex 3) |
-| GFSM 2014 (IMF) | Target classification |
-| IBGE | State GDP and population, as context |
+| Difference between the two reports, total expenditure | 1.7% |
+| Difference in personnel expenditure | 16.0% |
+| The same, after moving back personnel elements sent in another group | 2.0% |
+| Smallest wrong group detected by comparing groups (80% of cases, 10% false alarms) | 13.7% of expenditure (95% interval 8.3% to 23.5%) |
+| The same error in both reports | not detected by any comparison |
+| Third-party services whose text describes labour | BRL 2.1 billion, 43% (95% interval 1.6 to 2.6 billion) |
+| Third-party services whose text does not say what was contracted | 21% of the amount |
+| Declared in the element for outsourcing that counts as personnel | BRL 0.26 billion |
 
-## Reproducibility
+<!-- results:end -->
 
-- Every reported number is computed by code from versioned or documented data.
-- Automatic classifications are treated as hypotheses until validated.
-- Raw data, credentials and third-party documents are not committed.
+## Limits
 
-## Web application
+- The labels describe texts. They prove neither a wrong code nor a breach of the limit of the law.
+- The inserted errors are simulated, one at a time. A "false alarm" may be a real error that nobody has checked.
+- The sample looks for labour outside personnel, not for the opposite error.
+- One state, and texts of one year. The study covers classification, not whether the expense took place.
+- On 2026-12-26 a language model (Claude) suggested the labels of six items; the estimate is also reported without them.
 
-`web/start.sh` opens a local page with what was collected, the data dictionary and the
-open questions of the codebook. See [web/README.md](web/README.md).
+## Repository
+
+| Path | Content |
+|---|---|
+| `scripts/` | collection, comparison, experiment, sampling, estimates |
+| `codebook/` | categories and rules, including the [annotation labels](codebook/annotation_labels.csv) |
+| `docs/` | reports made by code, annotation guide, [decisions](docs/decisions.md), literature protocol |
+| `web/` | local annotation and review application ([README](web/README.md)) |
+| `tests/` | unit tests with small, invented fixtures |
+| `data/` | derived tables of the earlier work; raw and intermediate data stay out of Git |
+
+## Running
+
+Python 3 and [uv](https://docs.astral.sh/uv/); Node.js and pnpm for the web application. The SIAI steps need access to the
+database of the court.
+
+```bash
+python3 scripts/compare_siai_siconfi.py 2023 2024 2025  # comparison of the two reports
+python3 scripts/detection_experiment.py 2024            # error-insertion experiment
+python3 scripts/annotation_sample.py margin             # margin of error by number of items
+python3 scripts/estimate_labour.py 100                  # estimate from the labels
+python3 scripts/render_abstract.py                      # abstract and the results above
+web/start.sh                                            # annotation, http://127.0.0.1:3020
+uv run --with openpyxl --with xlrd --with duckdb python -m unittest discover tests
+```
+
+Without the restricted data, the tests run and the method can be read and reused, but the figures cannot be recomputed.
+
+## Data protection
+
+No commitment text, credential, database schema or result by municipality is published here. Texts may name people: they
+stay on a local machine, with the numbers of natural persons (CPF) masked before annotation.
+
+## Methodological references
+
+Horvitz and Thompson ([1952](https://doi.org/10.1080/01621459.1952.10483446)) on unequal probability sampling; Neyman
+([1938](https://doi.org/10.1080/01621459.1938.10503378)) on two-phase sampling; ISA 530 on audit sampling; Grimmer and
+Stewart ([2013](https://doi.org/10.1093/pan/mps028)) on validating automatic text analysis; Egami et al.
+([2023](https://doi.org/10.52202/075280-3000)) and Angelopoulos et al. ([2023](https://arxiv.org/abs/2301.09633)) on
+correcting model predictions with human labels.
+
+## Earlier work in this repository
+
+Until 2026-12-24 the project mapped the accounts of the 27 states to GFSM 2014 and reconciled the resulting primary balance
+with the one reported under the law. That work is on hold; its code, data and documents are kept: [codebook](docs/codebook.md),
+[data sources](docs/data-sources.md), [prior work](docs/prior-work.md). Its figures are provisional and must not be cited.
 
 ## Author
 
-- Eduardo P. Lima
+Eduardo P. Lima
 
 ## License
 
-To be defined.
+To be defined. Until then, all rights are reserved.
