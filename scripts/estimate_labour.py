@@ -65,7 +65,8 @@ def blocks(rows, step=100):
     return [(a, min(a + step - 1, last), [r for r in rows if a <= r["item"] < a + step]) for a in range(1, last + 1, step)]
 
 
-def main(size):
+def sample(size):
+    """(rows, amounts): the first items with their label, element and weight, and the known amount of each element."""
     amounts = dict.fromkeys(SIZES, 0.0)
     for r in csv.DictReader(open(FRAME, encoding="utf-8")):
         amounts[r["element"]] += max(0, float(r["amount"]) + float(r["reinforced"]) - float(r["cancelled"]))
@@ -78,6 +79,11 @@ def main(size):
     rows = [{**labels[int(r["item"])], "element": r["element"], "item": int(r["item"]),
              "cleaning": is_cleaning(texts[int(r["item"])]),
              "weight": float(r["net_amount"]) / float(r["probability"])} for r in key]
+    return rows, amounts
+
+
+def main(size):
+    rows, amounts = sample(size)
     total = sum(amounts.values())
     cell = lambda e: (f"{e[0] / 1e6:,.0f} | {max(0, e[0] - e[1]) / 1e6:,.0f} to {min(total, e[0] + e[1]) / 1e6:,.0f} | "
                       f"{e[0] / total:.0%} | +/-{e[1] / total:.1%}")

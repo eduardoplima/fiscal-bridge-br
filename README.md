@@ -86,7 +86,8 @@ Results: [300 items](docs/labour-estimate-300.md).
   whether the estimate depends on the classifier. The main one is applied to a second sample of 5,000 commitments, and the
   human labels correct its error in the estimate. The keyword rule tells whether a model is needed at all.
 - 30 to 40 commitments checked against the contract, to learn how often the text tells the truth.
-- Scenarios for the personnel limit of the law, in aggregate only.
+- The link from the texts to the aggregate: how much personnel expenditure would grow if the labour found in the texts
+  counted as personnel. First version, state total: [scenarios](docs/personnel-scenarios-2024.md).
 
 ## Preliminary results
 
@@ -142,6 +143,7 @@ python3 scripts/estimate_labour.py 300                  # estimate from the labe
 uv run --python 3.12 --with torch --with transformers python scripts/train_bert.py run  # BERT models, on this machine
 python3 scripts/classify_commitments.py test            # language models on invented texts (needs Azure)
 python3 scripts/classify_commitments.py evaluate        # every classifier against the labels
+python3 scripts/personnel_scenarios.py                  # personnel expenditure if contracted labour counted
 python3 scripts/render_abstract.py                      # abstract and the results above
 web/start.sh                                            # annotation, http://127.0.0.1:3020
 uv run --with openpyxl --with xlrd --with duckdb python -m unittest discover tests
