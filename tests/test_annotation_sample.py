@@ -1,10 +1,11 @@
 import random
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-from annotation_sample import draw, mask
+from annotation_sample import draw, items, mask, refuse_if_annotated
 
 
 class DrawTest(unittest.TestCase):
@@ -41,6 +42,28 @@ class MaskTest(unittest.TestCase):
         for text in ("CNPJ 12.345.678/0001-95", "12345678000195", "processo 123/2024", "R$ 1.234.567,89"):
             self.assertEqual(mask(text), text)
         self.assertEqual(mask(None), "")
+
+
+class ItemsTest(unittest.TestCase):
+    key = [{"item": "1", "id": "9", "city": "X", "element": "39", "net_amount": "5"}]
+    texts = [{"id": "9", "text": "Ana  12345678909", "creditor_type": "PF", "creditor_name": "", "budget_function": "Saúde"}]
+
+    def test_items_hide_the_key_and_mask_the_text(self):
+        self.assertEqual(items(self.key, self.texts), [
+            {"item": "1", "text": "Ana [CPF]", "creditor_type": "PF", "creditor_name": "", "budget_function": "Saúde"}])
+
+    def test_refuses_texts_of_another_draw_and_wide_characters(self):
+        for texts in ([], [self.texts[0] | {"text": "\U0001F600"}]):
+            with self.assertRaises(SystemExit):
+                items(self.key, texts)
+
+    def test_refuses_to_replace_annotated_items(self):
+        with tempfile.TemporaryDirectory() as d:
+            labels = Path(d) / "labels.csv"
+            refuse_if_annotated(labels)
+            labels.touch()
+            with self.assertRaises(SystemExit):
+                refuse_if_annotated(labels)
 
 
 if __name__ == "__main__":

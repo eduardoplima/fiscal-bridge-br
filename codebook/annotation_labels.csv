@@ -1,0 +1,8 @@
+field,value,key,definition
+object,mão de obra,1,"O que se paga é o trabalho de pessoas: postos, plantões, horas ou alguém que exerce uma função."
+object,serviço com entrega,2,"Paga-se um resultado ou um uso: obra, exame, sistema, evento, transporte, energia, publicação."
+object,não é serviço,3,"Material, aluguel, tarifa, tributo, transferência ou auxílio."
+object,texto insuficiente,4,"O texto não permite decidir. Não adivinhe."
+activity,atividade típica,q,"Função própria do serviço público: médico, professor, enfermeiro, motorista do órgão."
+activity,atividade de apoio,w,"Limpeza, vigilância, copa, recepção e semelhantes."
+activity,não dá para saber,e,"O texto não informa a função."
