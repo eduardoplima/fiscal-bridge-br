@@ -1,5 +1,11 @@
 # Decisions
 
+## 2026-12-26: cleaning and waste
+
+Decided by Eduardo. Cleaning is labour, support activity; collection, transport and disposal of waste is a service with a
+delivery. The report shows the estimate with no cleaning as labour and with both as labour, because the choice is
+debatable: rule 4 of `docs/annotation-guide.md`, `docs/labour-estimate-100.md`.
+
 ## 2026-12-26: target precision and stopping rule of the annotation
 
 Decided by Eduardo, with 79 items labelled and before any estimate of the amount.

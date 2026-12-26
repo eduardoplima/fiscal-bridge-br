@@ -1,7 +1,7 @@
 # Annotation guide: labour in commitments for third-party services
 
-Version 0.2, 2026-12-26. The categories are the same as in 0.1; the three rules below were added after Eduardo labelled
-the first 70 items. Items labelled before them are to be reviewed where the label was a guess.
+Version 0.3, 2026-12-26. The categories are the same as in 0.1. Rules 1 to 3 were added after Eduardo labelled the first
+70 items, and rule 4 after 104, in line with the labels already given. Items labelled before them are to be reviewed where the label was a guess.
 
 Annotation is done in the local web application, screen "Anotação" (`web/start.sh`). The annotator sees the text, the
 type of creditor (PF or PJ), the name of a legal entity and the budget function. Element, municipality and amount are
@@ -32,6 +32,12 @@ the labels.** The first 30 items are a trial of the categories.
    insuficiente*.
 3. **Rental** of real estate is *não é serviço*; of vehicles, machines, equipment or event structures, *serviço com
    entrega*; of people, *mão de obra*.
+
+4. **Cleaning** (also sweeping, weeding and pruning) is *mão de obra*, *atividade de apoio*: any service can be counted at
+   the end, but what is contracted here is mostly the work of people. **Collection, transport, treatment or disposal of
+   waste** is *serviço com entrega*, since it also pays for vehicles and disposal. With both in the text, the main one
+   holds and the other goes in the note; if the main one is not clear, *texto insuficiente*. Cleaning material is *não é
+   serviço*. The estimate is also reported under the two opposite choices.
 
 *Texto insuficiente* is a result: it is the amount that reading the commitment cannot settle. The estimate is a range,
 from the amount labelled as labour to that amount plus the insufficient texts.
