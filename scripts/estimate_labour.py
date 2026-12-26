@@ -18,7 +18,9 @@ from pathlib import Path
 from annotation_sample import FRAME, ITEMS, KEY, LABELS, SIZES
 
 LABOUR, INSUFFICIENT = "mão de obra", "texto insuficiente"
-ASSISTED = {22, 34, 35, 41, 44, 51, 63, 74, 123, 127, 144, 167, 184, 224, 242, 245, 255, 276, 285}  # suggested by Claude, docs/annotation-guide.md
+# Label suggested, or confirmed in review, by Claude: docs/annotation-guide.md
+ASSISTED = {3, 20, 22, 34, 35, 38, 41, 44, 51, 63, 74, 79, 123, 127, 136, 137, 144,
+            152, 167, 184, 201, 221, 222, 224, 237, 242, 245, 249, 255, 262, 276, 283, 285}
 # Cleaning and waste services, to test the choice of rule 4 of the annotation guide. Matched on text without accents.
 CLEANING = re.compile(r"LIMPEZA|HIGIENIZ|VARRICAO|ASSEIO|CAPINA|\bPODA|RESIDUO|\bLIXO")
 CHOICES = {
@@ -87,7 +89,7 @@ def main(size):
         out.append(f"| {e} | {len(part)} | {amounts[e] / 1e6:,.0f} | {p:.0%} | +/-{1.96 * math.sqrt(v):.0%} | "
                    f"{share(part, MEASURES['insufficient text'])[0]:.0%} |")
     free = [r for r in rows if r["item"] not in ASSISTED]
-    out += ["", f"Without the {len(rows) - len(free)} items whose label Claude suggested:", "",
+    out += ["", f"Without the {len(rows) - len(free)} items whose label Claude suggested or confirmed:", "",
             "| Text | BRL m | 95% interval | Share | Margin |", "|---|---|---|---|---|"]
     out += [f"| {k} | {cell(estimate(free, amounts, MEASURES[k]))} |" for k in list(MEASURES)[:2]]
     out += ["", "## Cleaning and waste collection", "",

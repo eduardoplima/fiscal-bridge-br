@@ -63,6 +63,11 @@ After the 300 labels, a keyword search by Claude pointed to labels at odds with 
 rentals of real estate to *não é serviço* (items 74, 123, 127, 144, 167, 184, 224, 242, 245, 255, 276 and 285) and, by rule
 5, item 22 to *serviço com entrega*. Their notes say so.
 
+Claude then read 14 texts that Eduardo asked to see and suggested a label for each; Eduardo agreed with all. Ten changed: 3,
+79, 221 and 222 to *mão de obra*; 20, 38 and 137 to *serviço com entrega*; 152, 237 and 283 to *texto insuficiente*. Items
+136, 201, 249 and 262 were kept. "Limpeza urbana" or "limpeza pública" alone is *texto insuficiente*, because it may be
+sweeping or waste collection.
+
 ## Open
 
 - Criteria of the Manual de Demonstrativos Fiscais (RGF, Annex 1) for outsourcing, support activities and health
