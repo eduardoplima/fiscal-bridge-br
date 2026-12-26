@@ -1,5 +1,19 @@
 # Decisions
 
+## 2026-12-26: several classifiers, one of them the main one
+
+Decided by Eduardo before any of these models was run on the labels. It replaces "one language model, no BERT" below.
+
+- The question is not which model is best, but whether the estimated amount of labour depends on the classifier.
+- Language models on Azure, same prompt: DeepSeek-V4-Flash, GPT-4.1 and GPT-5.1. **The main one is DeepSeek-V4-Flash**, for
+  its open weights, whatever the results. They are prepared and run only when Eduardo says so.
+- BERT, trained locally: BERTimbau base (general Portuguese), LegalBert-pt (legal) and GovBERT-BR (government).
+- Cross-validation in 5 parts by municipality, with identical texts in the same part, 5 seeds. Learning rate 3e-5 and 10
+  epochs, as in decicontas.br, with no search for better settings.
+- Learning curve with 25%, 50%, 75% and 100% of the training labels. **Rule set before training:** if the last step still
+  adds 2 points or more of macro-F1, on average over seeds and the three models, 300 more items are proposed, 600 in total,
+  with the same design. Otherwise the labels stop at 300.
+
 ## 2026-12-26: one annotator, one model, a second sample
 
 Decided by Eduardo. It replaces the blind second reading and the second annotator in the entries below.
