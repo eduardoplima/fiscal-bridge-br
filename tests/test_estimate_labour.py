@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 from annotation_sample import draw
-from estimate_labour import CHOICES, estimate, is_cleaning, share
+from estimate_labour import CHOICES, blocks, estimate, is_cleaning, share
 
 
 class CleaningTest(unittest.TestCase):
@@ -21,6 +21,10 @@ class CleaningTest(unittest.TestCase):
 
 
 class EstimateTest(unittest.TestCase):
+    def test_blocks_cover_each_item_once(self):
+        found = blocks([{"item": i} for i in range(1, 251)])
+        self.assertEqual([(a, b, len(p)) for a, b, p in found], [(1, 100, 100), (101, 200, 100), (201, 250, 50)])
+
     def test_equal_weights_are_a_simple_proportion(self):
         rows = [{"weight": 2.0, "y": i < 3} for i in range(10)]
         p, v = share(rows, lambda r: r["y"])

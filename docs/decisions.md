@@ -1,5 +1,16 @@
 # Decisions
 
+## 2026-12-26: the abstract uses the 300 items
+
+Decided by Eduardo, after seeing both estimates. It replaces the choice of the first 100, made before any estimate.
+
+- Reason: 300 was always the planned size, and the estimate is more precise. It is also lower than that of the first 100,
+  so the change does not favour the finding. The report of the first 100 is in the history of Git.
+- The share of labour falls from block to block of the annotation, more than chance would easily explain. Part comes from
+  more medical texts in the first block. The report shows the blocks and the README states the limit.
+- A blind second reading of 140 items (201 to 300, and 20 from each other block) is left for the full paper. Eduardo sees
+  no prediction of a model before finishing it.
+
 ## 2026-12-26: maintenance
 
 Decided by Eduardo, after the 300 labels. Maintenance or repair of an asset is a service with a delivery; a team, post or
@@ -10,7 +21,7 @@ text: rule 5 of `docs/annotation-guide.md`.
 
 Decided by Eduardo. Cleaning is labour, support activity; collection, transport and disposal of waste is a service with a
 delivery. The report shows the estimate with no cleaning as labour and with both as labour, because the choice is
-debatable: rule 4 of `docs/annotation-guide.md`, `docs/labour-estimate-100.md`.
+debatable: rule 4 of `docs/annotation-guide.md`, `docs/labour-estimate-300.md`.
 
 ## 2026-12-26: target precision and stopping rule of the annotation
 

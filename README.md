@@ -74,16 +74,18 @@ An error shared by both reports is invisible to any comparison. The text of the 
   of public service, support, or unknown. Rules: [annotation guide](docs/annotation-guide.md).
 - **Estimate:** labels are weighted by the inverse of the selection probability, which gives amounts in BRL with a 95%
   interval. The minimum counts texts of labour; the maximum adds the insufficient texts.
-- **Precision:** the target is a margin of 5 points, with a stopping rule written before the first estimate. The first 100
-  items, a random part of the sample, support the abstract.
+- **Precision:** the target is a margin of 5 points, with a stopping rule written before the first estimate. All the
+  300 items support the abstract. The margin covers the draw of the sample, not the consistency of the annotator.
 
 Code: [`annotation_sample.py`](scripts/annotation_sample.py), [`estimate_labour.py`](scripts/estimate_labour.py).
-Results: [first 100 items](docs/labour-estimate-100.md).
+Results: [300 items](docs/labour-estimate-300.md).
 
 ### 4. Planned for the full paper
 
 - One language model and a keyword rule applied to all the commitments, evaluated on the human labels, which also correct
   the error of the model in the estimate. The keyword rule tells whether a model is needed at all.
+- A blind second reading of 140 items by the same annotator, to measure consistency: items 201 to 300 and 20 from each
+  of the other two blocks.
 - A second annotator for part of the items, to measure agreement.
 - 30 to 40 commitments checked against the contract, to learn how often the text tells the truth.
 - Scenarios for the personnel limit of the law, in aggregate only.
@@ -101,8 +103,8 @@ Filled by [`render_abstract.py`](scripts/render_abstract.py) from the reports ab
 | The same, after moving back personnel elements sent in another group | 2.0% |
 | Smallest wrong group detected by comparing groups (80% of cases, 10% false alarms) | 13.7% of expenditure (95% interval 8.3% to 23.5%) |
 | The same error in both reports | not detected by any comparison |
-| Third-party services whose text describes labour | BRL 2.1 billion, 43% (95% interval 1.6 to 2.6 billion) |
-| Third-party services whose text does not say what was contracted | 21% of the amount |
+| Third-party services whose text describes labour | BRL 1.6 billion, 33% (95% interval 1.3 to 1.9 billion) |
+| Third-party services whose text does not say what was contracted | 18% of the amount |
 | Declared in the element for outsourcing that counts as personnel | BRL 0.26 billion |
 
 <!-- results:end -->
@@ -113,7 +115,11 @@ Filled by [`render_abstract.py`](scripts/render_abstract.py) from the reports ab
 - The inserted errors are simulated, one at a time. A "false alarm" may be a real error that nobody has checked.
 - The sample looks for labour outside personnel, not for the opposite error.
 - One state, and texts of one year. The study covers classification, not whether the expense took place.
-- On 2026-12-26 a language model (Claude) suggested the labels of six items; the estimate is also reported without them.
+- One annotator, whose consistency is not measured yet. The share of labour falls from block to block of the annotation,
+  although the items are in random order: see the last table of the [estimate](docs/labour-estimate-300.md). A blind second
+  reading of part of the items is planned for the full paper.
+- A language model (Claude) suggested or confirmed the labels of 33 items, most of them in a review after the 300 labels;
+  the estimate is also reported without them ([annotation guide](docs/annotation-guide.md)).
 
 ## Repository
 
@@ -135,7 +141,7 @@ database of the court.
 python3 scripts/compare_siai_siconfi.py 2023 2024 2025  # comparison of the two reports
 python3 scripts/detection_experiment.py 2024            # error-insertion experiment
 python3 scripts/annotation_sample.py margin             # margin of error by number of items
-python3 scripts/estimate_labour.py 100                  # estimate from the labels
+python3 scripts/estimate_labour.py 300                  # estimate from the labels
 python3 scripts/render_abstract.py                      # abstract and the results above
 web/start.sh                                            # annotation, http://127.0.0.1:3020
 uv run --with openpyxl --with xlrd --with duckdb python -m unittest discover tests
