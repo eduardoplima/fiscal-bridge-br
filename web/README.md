@@ -17,7 +17,7 @@ A local page over the files in `data/` and `codebook/`, for the authors. It has 
 web/start.sh      # then open http://127.0.0.1:3020
 ```
 
-It needs `uv`, `pnpm` and the files in `data/interim` (see the commands in `CLAUDE.md`). The API is on port 8020. Both
+It needs `uv`, `pnpm` and the files in `data/interim` (built by `scripts/build_interim.py`). The API is on port 8020. Both
 listen only on this computer; there is no login and no database.
 
 ## Structure
