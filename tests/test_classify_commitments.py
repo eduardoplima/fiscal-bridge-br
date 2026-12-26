@@ -4,7 +4,8 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-from classify_commitments import EXAMPLES, OBJECTS, by_rule, main, mcnemar, parse, scores, system_prompt, user_prompt
+from classify_commitments import (EXAMPLES, OBJECTS, bert_labels, by_rule, holm, main, paired_bootstrap, parse, request_body,
+                                  scores, system_prompt, user_prompt)
 
 ACTIVITIES = ["atividade típica", "atividade de apoio", "não dá para saber"]
 
@@ -35,13 +36,33 @@ class ClassifyTest(unittest.TestCase):
         self.assertEqual(table["mão de obra"], (2, 0.5, 0.5, 0.5))
         self.assertEqual(table["não é serviço"], (1, 0.0, 0.0, 0.0))
 
-    def test_mcnemar(self):
-        self.assertEqual(mcnemar([1, 1, 0], [1, 1, 0]), 1.0)
-        self.assertAlmostEqual(mcnemar([1] * 5, [0] * 5), 0.0625)
+    def test_request_follows_the_kind_of_model(self):
+        row = {"creditor_type": "PJ", "budget_function": "SAÚDE", "text": "x"}
+        plain, reasoning = request_body("DeepSeek-V4-Flash", "s", row), request_body("gpt-5.1", "s", row)
+        self.assertEqual((plain["temperature"], plain["max_tokens"]), (0, 4000))
+        self.assertIn("max_completion_tokens", reasoning)
+        self.assertFalse({"temperature", "max_tokens"} & set(reasoning))
+
+    def test_holm(self):
+        for found, expected in zip(holm([0.01, 0.04, 0.03]), [0.03, 0.06, 0.06]):
+            self.assertAlmostEqual(found, expected)
+
+    def test_bootstrap_sees_a_clear_difference_and_no_difference(self):
+        good = [[(o, o, "outro") for o in OBJECTS]] * 20
+        difference, low, _, p = paired_bootstrap(good, 200)
+        self.assertEqual((difference, low), (1.0, 1.0))
+        self.assertLess(p, 0.05)
+        self.assertEqual(paired_bootstrap([[(o, o, o) for o in OBJECTS]] * 5, 200)[3], 1.0)
+
+    def test_bert_label_is_that_of_the_mean_probability(self):
+        records = [{"seed": s, "fraction": 1.0, "probabilities": {"1": v}} for s, v in ((1, [0.6, 0.4, 0, 0]), (2, [0.1, 0.9, 0, 0]))]
+        seeds, together = bert_labels(records)
+        self.assertEqual((seeds[1]["1"], seeds[2]["1"], together["1"]), (OBJECTS[0], OBJECTS[1], OBJECTS[1]))
 
     def test_real_texts_are_not_sent_without_the_flag(self):
-        with self.assertRaises(SystemExit):
-            main(["items"])
+        for args in (["items"], ["items", "gpt-4.1"], ["test", "unknown"]):
+            with self.assertRaises(SystemExit):
+                main(args)
 
 
 if __name__ == "__main__":

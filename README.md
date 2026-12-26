@@ -82,8 +82,9 @@ Results: [300 items](docs/labour-estimate-300.md).
 
 ### 4. Planned for the full paper
 
-- One language model and a keyword rule applied to a second sample of 5,000 commitments, evaluated on the human labels, which also correct
-  the error of the model in the estimate. The keyword rule tells whether a model is needed at all.
+- Language models, BERT models and a keyword rule, one of them named as the main one before any result, compared to see
+  whether the estimate depends on the classifier. The main one is applied to a second sample of 5,000 commitments, and the
+  human labels correct its error in the estimate. The keyword rule tells whether a model is needed at all.
 - 30 to 40 commitments checked against the contract, to learn how often the text tells the truth.
 - Scenarios for the personnel limit of the law, in aggregate only.
 
@@ -138,8 +139,9 @@ python3 scripts/compare_siai_siconfi.py 2023 2024 2025  # comparison of the two 
 python3 scripts/detection_experiment.py 2024            # error-insertion experiment
 python3 scripts/annotation_sample.py margin             # margin of error by number of items
 python3 scripts/estimate_labour.py 300                  # estimate from the labels
-python3 scripts/classify_commitments.py test            # language model on invented texts (needs Azure)
-python3 scripts/classify_commitments.py evaluate        # keyword rule and model against the labels
+uv run --python 3.12 --with torch --with transformers python scripts/train_bert.py run  # BERT models, on this machine
+python3 scripts/classify_commitments.py test            # language models on invented texts (needs Azure)
+python3 scripts/classify_commitments.py evaluate        # every classifier against the labels
 python3 scripts/render_abstract.py                      # abstract and the results above
 web/start.sh                                            # annotation, http://127.0.0.1:3020
 uv run --with openpyxl --with xlrd --with duckdb python -m unittest discover tests
