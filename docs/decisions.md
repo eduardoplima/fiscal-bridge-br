@@ -1,5 +1,11 @@
 # Decisions
 
+## 2026-12-26: maintenance
+
+Decided by Eduardo, after the 300 labels. Maintenance or repair of an asset is a service with a delivery; a team, post or
+professional made available for it is labour, support activity; maintenance of nothing in particular is an insufficient
+text: rule 5 of `docs/annotation-guide.md`.
+
 ## 2026-12-26: cleaning and waste
 
 Decided by Eduardo. Cleaning is labour, support activity; collection, transport and disposal of waste is a service with a

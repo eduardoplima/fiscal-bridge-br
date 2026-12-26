@@ -1,7 +1,7 @@
 # Annotation guide: labour in commitments for third-party services
 
-Version 0.3, 2026-12-26. The categories are the same as in 0.1. Rules 1 to 3 were added after Eduardo labelled the first
-70 items, and rule 4 after 104, in line with the labels already given. Items labelled before them are to be reviewed where the label was a guess.
+Version 0.4, 2026-12-26. The categories are the same as in 0.1. Rules 1 to 3 were added after Eduardo labelled the first
+70 items, rule 4 after 104 and rule 5 after all 300, in line with the labels already given. Items labelled before them are to be reviewed where the label was a guess.
 
 Annotation is done in the local web application, screen "Anotação" (`web/start.sh`). The annotator sees the text, the
 type of creditor (PF or PJ), the name of a legal entity and the budget function. Element, municipality and amount are
@@ -39,6 +39,10 @@ the labels.** The first 30 items are a trial of the categories.
    holds and the other goes in the note; if the main one is not clear, *texto insuficiente*. Cleaning material is *não é
    serviço*. The estimate is also reported under the two opposite choices.
 
+5. **Maintenance** or repair of an asset (vehicle, building, equipment, lighting) is *serviço com entrega*. A team, post or
+   professional made available for maintenance is *mão de obra*, *atividade de apoio*. "Serviços de manutenção" without
+   saying of what is *texto insuficiente*.
+
 *Texto insuficiente* is a result: it is the amount that reading the commitment cannot settle. The estimate is a range,
 from the amount labelled as labour to that amount plus the insufficient texts.
 
@@ -53,7 +57,11 @@ candidates to examine, not a measure of breach.
 
 On 2026-12-26 Claude suggested the label of items 34, 35, 41, 44 and 51, and Eduardo decided; their note says so. It also
 suggested *texto insuficiente* for item 63 before it was labelled. These six are not fully independent of a language
-model: report the evaluation of models with and without them. From here on, only rules are discussed, not items.
+model: report the evaluation of models with and without them.
+
+After the 300 labels, a keyword search by Claude pointed to labels at odds with the rules. Eduardo decided to change 12
+rentals of real estate to *não é serviço* (items 74, 123, 127, 144, 167, 184, 224, 242, 245, 255, 276 and 285) and, by rule
+5, item 22 to *serviço com entrega*. Their notes say so.
 
 ## Open
 

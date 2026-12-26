@@ -18,7 +18,7 @@ from pathlib import Path
 from annotation_sample import FRAME, ITEMS, KEY, LABELS, SIZES
 
 LABOUR, INSUFFICIENT = "mão de obra", "texto insuficiente"
-ASSISTED = {34, 35, 41, 44, 51, 63}  # label suggested by Claude, docs/annotation-guide.md
+ASSISTED = {22, 34, 35, 41, 44, 51, 63, 74, 123, 127, 144, 167, 184, 224, 242, 245, 255, 276, 285}  # suggested by Claude, docs/annotation-guide.md
 # Cleaning and waste services, to test the choice of rule 4 of the annotation guide. Matched on text without accents.
 CLEANING = re.compile(r"LIMPEZA|HIGIENIZ|VARRICAO|ASSEIO|CAPINA|\bPODA|RESIDUO|\bLIXO")
 CHOICES = {
