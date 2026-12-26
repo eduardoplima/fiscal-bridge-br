@@ -10,7 +10,6 @@ from pathlib import Path
 
 from annotation_sample import FRAME
 from compare_siai_siconfi import TCE, gap, personnel_in_group_3, siai_totals
-from estimate_labour import ASSISTED
 
 ROOT = Path(__file__).resolve().parent.parent
 YEAR, ITEMS, LIMIT = 2024, 300, 500
@@ -68,7 +67,7 @@ def values():
     if flagged["groups"] != known:
         raise ValueError("the abstract says that comparing groups flags every municipality of the real case")
     net = [float(r["amount"]) + float(r["reinforced"]) - float(r["cancelled"]) for r in csv.DictReader(open(FRAME, encoding="utf-8"))]
-    return {"year": YEAR, "items": ITEMS, "assisted": len(ASSISTED), "false_alarms": "10%",
+    return {"year": YEAR, "items": ITEMS, "false_alarms": "10%",
             "commitments": f"{sum(v > 0 for v in net):,}",
             "total_gap": size(gap(add("siai"), add("dca"))), "personnel_gap": size(gap(add("siai", "1"), add("dca", "1"))),
             "reclassified_gap": size(gap(add("siai", "1") + moved, add("dca", "1"))),
