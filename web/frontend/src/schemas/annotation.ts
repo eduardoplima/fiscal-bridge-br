@@ -1,6 +1,13 @@
 import { z } from "zod";
 
-const optionSchema = z.object({ value: z.string(), key: z.string(), definition: z.string() });
+const optionSchema = z.object({
+  value: z.string(),
+  key: z.string(),
+  definition: z.string(),
+  purpose: z.string(),
+  examples: z.string(),
+  caution: z.string(),
+});
 
 export const schemeSchema = z.object({
   objects: z.array(optionSchema),

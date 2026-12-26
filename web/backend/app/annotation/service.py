@@ -32,7 +32,7 @@ class InvalidLabel(ValueError):
 
 def scheme(settings: Settings) -> schemas.Scheme:
     rows = read_csv(settings.codebook_dir / "annotation_labels.csv")
-    options = {f: [schemas.Option(**{k: r[k] for k in ("value", "key", "definition")}) for r in rows if r["field"] == f]
+    options = {f: [schemas.Option(**{k: r[k] for k in schemas.Option.model_fields}) for r in rows if r["field"] == f]
                for f in ("object", "activity")}
     return schemas.Scheme(objects=options["object"], activities=options["activity"], labour=LABOUR)
 

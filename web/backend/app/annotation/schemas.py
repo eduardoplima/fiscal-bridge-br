@@ -7,6 +7,9 @@ class Option(BaseModel):
     value: str
     key: str
     definition: str
+    purpose: str  # what the category is for in the estimate
+    examples: str
+    caution: str  # what it is easily confused with; may be empty
 
 
 class Scheme(BaseModel):

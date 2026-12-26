@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { parseAsStringLiteral, useQueryState } from "nuqs";
 
+import { CategoryGuide } from "@/components/annotation/category-guide";
 import { Loaded, Notice, PageTitle, StatCard } from "@/components/app/page-parts";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -15,7 +16,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useQueue } from "@/hooks/use-annotation";
+import { useQueue, useScheme } from "@/hooks/use-annotation";
 import { formatInteger } from "@/lib/format";
 
 const TABS = ["pendentes", "concluidos", "todos"] as const;
@@ -25,6 +26,7 @@ const PILOT = 30;
 export function AnnotationQueue() {
   const [tab, setTab] = useQueryState("aba", parseAsStringLiteral(TABS).withDefault("pendentes"));
   const queue = useQueue();
+  const scheme = useScheme();
   return (
     <>
       <PageTitle title="Anotação de empenhos">
@@ -32,6 +34,7 @@ export function AnnotationQueue() {
         influenciar a resposta. O rótulo descreve o texto: ele não afirma erro nem despesa de
         pessoal.
       </PageTitle>
+      <Loaded query={scheme}>{(s) => <CategoryGuide scheme={s} />}</Loaded>
       <Loaded query={queue}>
         {(data) => {
           if (data.total === 0) {

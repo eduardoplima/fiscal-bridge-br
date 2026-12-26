@@ -1,8 +1,8 @@
-field,value,key,definition
-object,mão de obra,1,"O que se paga é o trabalho de pessoas: postos, plantões, horas ou alguém que exerce uma função. Inclui o trabalho contínuo de músico, professor de música ou oficineiro."
-object,serviço com entrega,2,"Paga-se um resultado ou um uso identificável: obra, exame, sistema, evento, show, transporte, energia, publicação, locação de veículo, máquina, equipamento ou estrutura."
-object,não é serviço,3,"Material, aluguel de imóvel, tarifa bancária, tributo, transferência ou auxílio."
-object,texto insuficiente,4,"Nenhuma palavra do texto justifica outro rótulo: só a área ou termos genéricos, como ""serviços"", ""gestão"" ou ""operacionalização"". Não adivinhe."
-activity,atividade típica,q,"Função própria do serviço público: médico, professor, enfermeiro, motorista do órgão."
-activity,atividade de apoio,w,"Limpeza, vigilância, copa, recepção e semelhantes."
-activity,não dá para saber,e,O texto não informa a função.
+field,value,key,definition,purpose,examples,caution
+object,mão de obra,1,"O que se paga é o trabalho de pessoas: postos, plantões, horas ou alguém que exerce uma função. Inclui o trabalho contínuo de músico, professor de música ou oficineiro.",Forma o valor mínimo da estimativa: gasto em que o texto mostra trabalho de pessoas.,Plantões médicos na UBS; postos de vigilância; professor de música pago por mês.,Show ou cachê por evento é serviço com entrega.
+object,serviço com entrega,2,"Paga-se um resultado ou um uso identificável: obra, exame, sistema, evento, show, transporte, energia, publicação, locação de veículo, máquina, equipamento ou estrutura.",Fica fora do valor de mão de obra: o texto mostra o que foi entregue ou usado.,Exames laboratoriais para a UBS; show na festa da cidade; locação de ônibus; energia elétrica.,"Equipe, posto ou plantão é mão de obra. Aluguel de imóvel não é serviço."
+object,não é serviço,3,"Material, aluguel de imóvel, tarifa bancária, tributo, transferência ou auxílio.",Fica fora do valor de mão de obra: separa o que nem serviço é.,Aluguel de imóvel; compra de material; tarifa bancária.,"Locação de veículo, máquina, equipamento ou estrutura é serviço com entrega."
+object,texto insuficiente,4,"Nenhuma palavra do texto justifica outro rótulo: só a área ou termos genéricos, como ""serviços"", ""gestão"" ou ""operacionalização"". Não adivinhe.",Mede o que a leitura do empenho não resolve. Entra só no valor máximo da estimativa.,"""Serviços prestados à Secretaria de Saúde""; ""serviços artísticos"", sem mais nada.",Não complete o texto com o nome do fornecedor nem com o costume da área.
+activity,atividade típica,q,"Função própria do serviço público: médico, professor, enfermeiro, motorista do órgão.",Mostra se o trabalho é uma função própria do serviço público.,Médico; professor; enfermeiro; motorista do órgão.,
+activity,atividade de apoio,w,"Limpeza, vigilância, copa, recepção e semelhantes.",Mostra se o trabalho dá suporte ao funcionamento do órgão.,Limpeza; vigilância; copa; recepção.,
+activity,não dá para saber,e,O texto não informa a função.,"Evita adivinhar: é mão de obra, mas a função não aparece.","""Fornecimento de mão de obra para a secretaria"".",

@@ -75,3 +75,8 @@ def test_annotation_is_blind(client):
         "next_pending", "total", "done"}
     body = client.get(URL).text + client.get(f"{URL}/1").text + client.get("/api/v1/annotation/scheme").text
     assert "SECRET CITY" not in body and "987654" not in body
+
+
+def test_the_scheme_explains_each_category(client):
+    options = client.get("/api/v1/annotation/scheme").json()["objects"]
+    assert options[0] == {"value": "mão de obra", "key": "1", "definition": "d", "purpose": "p", "examples": "x", "caution": ""}

@@ -87,10 +87,11 @@ def settings(tmp_path: Path) -> Settings:
     write_csv(book / "rules.csv", [
         {"type": "revenue", "pattern": "11", "gfs": "11", "alternative": "", "source": "s", "note": ""},
         {"type": "revenue", "pattern": "1399", "gfs": "14", "alternative": "33", "source": "s", "note": "n"}])
+    more = {"purpose": "p", "examples": "x", "caution": ""}
     write_csv(book / "annotation_labels.csv", [
-        {"field": "object", "value": "mão de obra", "key": "1", "definition": "d"},
-        {"field": "object", "value": "não é serviço", "key": "2", "definition": "d"},
-        {"field": "activity", "value": "atividade típica", "key": "q", "definition": "d"}])
+        {"field": "object", "value": "mão de obra", "key": "1", "definition": "d", **more},
+        {"field": "object", "value": "não é serviço", "key": "2", "definition": "d", **more},
+        {"field": "activity", "value": "atividade típica", "key": "q", "definition": "d", **more}])
     write_csv(data / "items.csv", [
         {"item": n, "text": t, "creditor_type": "PJ", "creditor_name": "Coop", "budget_function": "Saúde"}
         for n, t in ((1, "Plantões médicos na atenção básica"), (2, "Aquisição de papel " * 20), (3, "Médico"))])

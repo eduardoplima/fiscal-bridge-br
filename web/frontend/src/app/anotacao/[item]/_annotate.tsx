@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
+import { CategoryGuide } from "@/components/annotation/category-guide";
 import { TextCanvas } from "@/components/annotation/text-canvas";
 import { Loaded, Notice } from "@/components/app/page-parts";
 import { Button } from "@/components/ui/button";
@@ -83,7 +84,7 @@ function Annotate({ item, scheme }: { item: Item; scheme: Scheme }) {
     else if (key === "arrowleft" && item.previous) go(`${QUEUE}/${item.previous}`);
     else if (key === "arrowright" && item.next) go(`${QUEUE}/${item.next}`);
     // On other buttons and links Enter keeps its own meaning.
-    else if (key === "enter" && !target.closest("a, button:not([role=radio])")) finish();
+    else if (key === "enter" && !target.closest("a, summary, button:not([role=radio])")) finish();
     else return;
     e.preventDefault();
   }
@@ -169,6 +170,7 @@ function Annotate({ item, scheme }: { item: Item; scheme: Scheme }) {
             <dt className="text-muted-foreground">Função</dt>
             <dd>{item.budget_function || "não informada"}</dd>
           </dl>
+          <CategoryGuide scheme={scheme} />
         </div>
 
         <div className="flex flex-col gap-5 rounded-md border bg-card p-5">
