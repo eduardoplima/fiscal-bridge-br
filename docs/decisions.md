@@ -1,5 +1,23 @@
 # Decisions
 
+## 2026-12-26: test of a new topic, climate tags in Brazil and the European Union
+
+Decided by Eduardo, as a feasibility test and not yet as the topic of the paper. The work on labour in municipal
+commitments is kept unchanged as an alternative.
+
+- Question: do official climate tags, given by code from the top down, agree with the description of the project? What
+  share of the tagged amount has climate content, what share of the untagged has it, and what share cannot be verified?
+- Two cases of equal weight: federal agreements in Brazil (Transferegov) and EU cohesion policy (Kohesio). Same guide,
+  same sample sizes, error measured on both sides. The two totals are not compared: the definitions differ.
+- Clustering of text embeddings may help to find untagged climate projects. The error is measured only on an independent
+  random sample, labelled without seeing the cluster or the official tag.
+- Criteria fixed before the test: the Brazilian list of tagged actions exists; at least 80% of the amount of the
+  agreements links to a budget action; at least half of the texts on each side allow a decision; the literature has not
+  already done this test.
+- First two criteria met. SOF/MPO publishes the tag by action for 2010-2023, and `scripts/build_climate_br.py` links
+  95.3% of the amount signed in those years to an action. An action outside the SOF list counts as untagged.
+- Limit: only 0.4% of the amount has climate as its main purpose; 12.6% has it as a positive secondary purpose.
+
 ## 2026-12-26: BERT models with labour split by activity
 
 Decided by Eduardo while the first training was running, before any BERT result was seen.
