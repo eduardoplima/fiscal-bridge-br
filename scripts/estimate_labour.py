@@ -9,14 +9,24 @@ The label describes the text. It is not evidence of a wrong code, nor that the a
 """
 import csv
 import math
+import re
 import sys
+import unicodedata
 from collections import Counter
 from pathlib import Path
 
-from annotation_sample import FRAME, KEY, LABELS, SIZES
+from annotation_sample import FRAME, ITEMS, KEY, LABELS, SIZES
 
 LABOUR, INSUFFICIENT = "mão de obra", "texto insuficiente"
 ASSISTED = {34, 35, 41, 44, 51, 63}  # label suggested by Claude, docs/annotation-guide.md
+# Cleaning and waste services, to test the choice of rule 4 of the annotation guide. Matched on text without accents.
+CLEANING = re.compile(r"LIMPEZA|HIGIENIZ|VARRICAO|ASSEIO|CAPINA|\bPODA|RESIDUO|\bLIXO")
+CHOICES = {
+    "no cleaning as labour": lambda r: r["object"] == LABOUR and not r["cleaning"],
+    "as labelled: cleaning is labour, waste collection is not": lambda r: r["object"] == LABOUR,
+    "cleaning and waste collection as labour": lambda r: r["object"] == LABOUR
+    or (r["cleaning"] and r["object"] == "serviço com entrega"),
+}
 MEASURES = {
     "labour (minimum)": lambda r: r["object"] == LABOUR,
     "labour or insufficient text (maximum)": lambda r: r["object"] in (LABOUR, INSUFFICIENT),
@@ -26,6 +36,11 @@ MEASURES = {
     "service with a delivery": lambda r: r["object"] == "serviço com entrega",
     "not a service": lambda r: r["object"] == "não é serviço",
 }
+
+
+def is_cleaning(text):
+    plain = unicodedata.normalize("NFKD", text.upper())
+    return bool(CLEANING.search("".join(c for c in plain if not unicodedata.combining(c))))
 
 
 def share(rows, test):
@@ -48,10 +63,12 @@ def main(size):
         amounts[r["element"]] += max(0, float(r["amount"]) + float(r["reinforced"]) - float(r["cancelled"]))
     labels = {int(r["item"]): r for r in csv.DictReader(open(LABELS, encoding="utf-8"))}  # the last line holds
     key = [r for r in csv.DictReader(open(KEY, encoding="utf-8")) if int(r["item"]) <= size]
+    texts = {int(r["item"]): r["text"] for r in csv.DictReader(open(ITEMS, encoding="utf-8"))}
     missing = [int(r["item"]) for r in key if int(r["item"]) not in labels]
     if missing:
         sys.exit(f"items without label: {missing}")
     rows = [{**labels[int(r["item"])], "element": r["element"], "item": int(r["item"]),
+             "cleaning": is_cleaning(texts[int(r["item"])]),
              "weight": float(r["net_amount"]) / float(r["probability"])} for r in key]
     total = sum(amounts.values())
     cell = lambda e: (f"{e[0] / 1e6:,.0f} | {max(0, e[0] - e[1]) / 1e6:,.0f} to {min(total, e[0] + e[1]) / 1e6:,.0f} | "
@@ -73,6 +90,10 @@ def main(size):
     out += ["", f"Without the {len(rows) - len(free)} items whose label Claude suggested:", "",
             "| Text | BRL m | 95% interval | Share | Margin |", "|---|---|---|---|---|"]
     out += [f"| {k} | {cell(estimate(free, amounts, MEASURES[k]))} |" for k in list(MEASURES)[:2]]
+    out += ["", "## Cleaning and waste collection", "",
+            f"Minimum estimate under other choices for the {sum(r['cleaning'] for r in rows)} items on cleaning or waste, "
+            "found by keywords.", "", "| Choice | BRL m | 95% interval | Share | Margin |", "|---|---|---|---|---|"]
+    out += [f"| {k} | {cell(estimate(rows, amounts, t))} |" for k, t in CHOICES.items()]
     text = "\n".join(out) + "\n"
     (Path(__file__).resolve().parent.parent / "docs" / f"labour-estimate-{size}.md").write_text(text, encoding="utf-8")
     print(text)

@@ -29,3 +29,13 @@ Without the 6 items whose label Claude suggested:
 |---|---|---|---|---|
 | labour (minimum) | 2,261 | 1,721 to 2,800 | 46% | +/-11.1% |
 | labour or insufficient text (maximum) | 3,332 | 2,817 to 3,847 | 68% | +/-10.6% |
+
+## Cleaning and waste collection
+
+Minimum estimate under other choices for the 9 items on cleaning or waste, found by keywords.
+
+| Choice | BRL m | 95% interval | Share | Margin |
+|---|---|---|---|---|
+| no cleaning as labour | 1,857 | 1,360 to 2,353 | 38% | +/-10.2% |
+| as labelled: cleaning is labour, waste collection is not | 2,112 | 1,606 to 2,617 | 43% | +/-10.4% |
+| cleaning and waste collection as labour | 2,354 | 1,834 to 2,874 | 48% | +/-10.7% |
