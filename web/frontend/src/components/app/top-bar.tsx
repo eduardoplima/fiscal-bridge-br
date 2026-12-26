@@ -10,6 +10,7 @@ const PAGES = [
   { href: "/painel", label: "Painel" },
   { href: "/dicionario", label: "Dicionário de dados" },
   { href: "/divergencias", label: "Divergências" },
+  { href: "/anotacao", label: "Anotação" },
 ];
 
 export function TopBar() {

@@ -8,6 +8,8 @@ Decided by Eduardo. The limits of the pilot (counts and totals only, no text, no
 - Both reports can carry the same code, so a comparison between them cannot show this. The text may.
 - Sample: 300 commitments of 2024, elements 36, 37 and 39 of group 3, monetary unit sampling within each element.
 - Eduardo annotates alone, without seeing element, municipality, amount or any prediction: `docs/annotation-guide.md`.
+- The annotation is done in the local web application, based on the CGAD dataset module of `~/Dev/ccd/web`. For labour,
+  the passage that shows it can be marked; this is optional.
 - The sample tests feasibility. If labour is rare, or the texts are too poor, the idea is dropped.
 - According to Eduardo, TCE/RN imports the files as they are sent, so the wrong group comes in the file.
 

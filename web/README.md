@@ -1,6 +1,6 @@
 # Web application
 
-A local page over the files in `data/` and `codebook/`, for the authors. It has three screens, in Portuguese:
+A local page over the files in `data/` and `codebook/`, for the authors. It has four screens, in Portuguese:
 
 - **Painel** — what was collected: coverage by unit and year, rows by account class, double entry, value by proposed
   GFS category, and state context.
@@ -8,6 +8,8 @@ A local page over the files in `data/` and `codebook/`, for the authors. It has 
   categories.
 - **Divergências** — rules with a second possible category, where a decision can be recorded; paid primary expenditure,
   MSC against RREO; codes without a title or with a title that changed.
+- **Anotação** — blind annotation of the texts of commitments, with the keyboard and optional marked passages. See
+  `docs/annotation-guide.md`.
 
 ## Run
 
@@ -36,6 +38,12 @@ until it is applied to the rules by hand. Applying them is not implemented.
 The categories shown are hypotheses. Whoever annotates the validation sample must not use the rules tab beforehand.
 
 `FISCAL_DECISIONS_FILE=/some/copy.csv web/start.sh` writes to another file, for trying things out.
+
+## Annotation
+
+The API reads `data/raw/tce/annotation2024_items.csv` and never the key file with element, municipality and amount. It
+appends each label to `annotation2024_labels.csv`, beside it. Both are ignored by Git. To try the screen without touching
+the real labels, set `FISCAL_ANNOTATION_ITEMS_FILE` and `FISCAL_ANNOTATION_LABELS_FILE`.
 
 ## Tests
 
