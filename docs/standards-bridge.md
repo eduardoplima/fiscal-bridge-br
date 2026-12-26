@@ -19,8 +19,9 @@ Research of 2026-12-26 on one question: where does contracted labour belong? Rul
 
 1. **The two systems disagree by design.** The same outsourced nurse is personnel for the Brazilian fiscal rule and a purchase of
    services for the statistics. One code cannot serve both, and the text is what tells the cases apart.
-2. **Personnel sent in group 3 is an error for the statistics too.** Elements such as salaries belong to category 21; read by
-   their group, they would fall in the wrong one.
+2. **Personnel sent in group 3 is an error in the report to the court, not in the accounts sent to the Treasury.** The annual
+   accounts (DCA) of the same municipalities show these elements in the right group. So it shows what a comparison can catch;
+   it is not evidence that the fiscal statistics, which the Treasury compiles from its own data, are wrong.
 3. **Labour found in the texts is not, as a rule, an error for the statistics.** With a company, GFSM keeps it in category 22. The
    exception to examine is a natural person working under the control of the municipality (GFSM 6.34).
 4. **The activity in our labels follows the test of the MDF.** "Typical activity" is the closest to what counts as personnel, and
