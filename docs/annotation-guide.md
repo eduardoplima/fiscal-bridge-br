@@ -1,6 +1,7 @@
 # Annotation guide: labour in commitments for third-party services
 
-Version 0.1, 2026-12-25. **Proposal: the categories were not yet tested on real items by Eduardo.**
+Version 0.2, 2026-12-26. The categories are the same as in 0.1; the three rules below were added after Eduardo labelled
+the first 70 items. Items labelled before them are to be reviewed where the label was a guess.
 
 Annotation is done in the local web application, screen "Anotação" (`web/start.sh`). The annotator sees the text, the
 type of creditor (PF or PJ), the name of a legal entity and the budget function. Element, municipality and amount are
@@ -20,12 +21,32 @@ Labels are appended to `data/raw/tce/annotation2024_labels.csv`; the last line o
 its history. Passages are positions in the text of `annotation2024_items.csv`. **Neither file is in Git: keep a backup of
 the labels.** The first 30 items are a trial of the categories.
 
+## Rules
+
+1. **Point at the words.** A label needs words in the text that justify it. The word "serviços" decides nothing. With
+   only the area or generic terms ("gestão", "operacionalização", "conforme documentação anexa"), the label is *texto
+   insuficiente*, even if the supplier or the custom of the area suggests an answer.
+2. **Artistic performances** (show, event fee) are *serviço com entrega*, also when the artist is a natural person.
+   Continuous work, such as a music teacher paid by the month, is *mão de obra*. "Serviços artísticos" alone is *texto
+   insuficiente*.
+3. **Rental** of real estate is *não é serviço*; of vehicles, machines, equipment or event structures, *serviço com
+   entrega*; of people, *mão de obra*.
+
+*Texto insuficiente* is a result: it is the amount that reading the commitment cannot settle. The estimate is a range,
+from the amount labelled as labour to that amount plus the insufficient texts.
+
 ## What a label means
 
 It describes the text. It does not say that the code is wrong, nor that the amount is personnel expenditure. LRF
 (Complementary Law 101/2000), art. 18, § 1º, books as "Outras Despesas de Pessoal" the outsourcing of labour that
 replaces public servants or employees. A commitment text rarely shows replacement, so the count of labour is a set of
 candidates to examine, not a measure of breach.
+
+## Help from a model
+
+On 2026-12-26 Claude suggested the label of items 34, 35, 41, 44 and 51, and Eduardo decided; their note says so. It also
+suggested *texto insuficiente* for item 63 before it was labelled. These six are not fully independent of a language
+model: report the evaluation of models with and without them. From here on, only rules are discussed, not items.
 
 ## Open
 

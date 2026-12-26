@@ -3,6 +3,7 @@
 Usage:
   python3 scripts/annotation_sample.py draw                       # draws the sample, writes the query for its texts
   python3 scripts/annotation_sample.py items                      # builds the items to annotate, after run_siai.py
+  python3 scripts/annotation_sample.py margin                     # margin of error by number of items labelled
 Everything is read from and written to data/raw/tce, which Git ignores: texts may name people.
 
 Design: monetary unit sampling within each element. The chance of a commitment is proportional to its net amount, and
@@ -11,6 +12,7 @@ Items are annotated in the web app (web/README.md). They leave out element, muni
 key file. The labels are defined in codebook/annotation_labels.csv.
 """
 import csv
+import math
 import random
 import re
 import sys
@@ -115,5 +117,25 @@ def make_items():
           f"with [NOME] {sum('[NOME]' in r['text'] for r in rows)}, with [CPF] {sum('[CPF]' in r['text'] for r in rows)}")
 
 
+def margin(amounts, counts, variance=0.25):
+    """95% margin of the share of the amount, stratified by element. 0.25 is the worst case, a share of 50%.
+
+    Approximate: normal, and with no gain from the units taken with certainty."""
+    total = sum(amounts.values())
+    return 1.96 * math.sqrt(sum((v / total) ** 2 * variance / counts[e] for e, v in amounts.items()))
+
+
+def show_margin():
+    amounts = dict.fromkeys(SIZES, 0.0)
+    for r in csv.DictReader(open(FRAME, encoding="utf-8")):
+        amounts[r["element"]] += max(0, float(r["amount"]) + float(r["reinforced"]) - float(r["cancelled"]))
+    key = sorted(csv.DictReader(open(KEY, encoding="utf-8")), key=lambda r: int(r["item"]))
+    for n in (70, 100, 150, 200, 300):  # the items are in random order, so the first n are a random part of the sample
+        counts = {e: sum(r["element"] == e for r in key[:n]) for e in SIZES}
+        m = margin(amounts, counts)
+        print(f"{n} items: +/-{m:.1%} of the amount, BRL {m * sum(amounts.values()) / 1e6:.0f} m; by element",
+              {e: f"{margin({e: 1}, counts):.1%}" for e in SIZES})
+
+
 if __name__ == "__main__":
-    {"draw": make_draw, "items": make_items}[sys.argv[1]]()
+    {"draw": make_draw, "items": make_items, "margin": show_margin}[sys.argv[1]]()

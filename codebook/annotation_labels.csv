@@ -1,8 +1,8 @@
 field,value,key,definition
-object,mão de obra,1,"O que se paga é o trabalho de pessoas: postos, plantões, horas ou alguém que exerce uma função."
-object,serviço com entrega,2,"Paga-se um resultado ou um uso: obra, exame, sistema, evento, transporte, energia, publicação."
-object,não é serviço,3,"Material, aluguel, tarifa, tributo, transferência ou auxílio."
-object,texto insuficiente,4,"O texto não permite decidir. Não adivinhe."
+object,mão de obra,1,"O que se paga é o trabalho de pessoas: postos, plantões, horas ou alguém que exerce uma função. Inclui o trabalho contínuo de músico, professor de música ou oficineiro."
+object,serviço com entrega,2,"Paga-se um resultado ou um uso identificável: obra, exame, sistema, evento, show, transporte, energia, publicação, locação de veículo, máquina, equipamento ou estrutura."
+object,não é serviço,3,"Material, aluguel de imóvel, tarifa bancária, tributo, transferência ou auxílio."
+object,texto insuficiente,4,"Nenhuma palavra do texto justifica outro rótulo: só a área ou termos genéricos, como ""serviços"", ""gestão"" ou ""operacionalização"". Não adivinhe."
 activity,atividade típica,q,"Função própria do serviço público: médico, professor, enfermeiro, motorista do órgão."
 activity,atividade de apoio,w,"Limpeza, vigilância, copa, recepção e semelhantes."
-activity,não dá para saber,e,"O texto não informa a função."
+activity,não dá para saber,e,O texto não informa a função.

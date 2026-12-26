@@ -1,5 +1,26 @@
 # Decisions
 
+## 2026-12-26: design of the paper on controls
+
+Decided by Eduardo.
+
+- Question: how far does the classification of municipal accounting records support fiscal statistics, and which errors
+  does each level of control see? It covers the classification of personnel and services in RN, not reliability at large.
+- Part 1, experiment: known errors are inserted in the SIAI totals of 2024, to measure from which size the comparison of
+  totals, groups and elements detects them. The municipalities whose system sends personnel in group 3 are the real case.
+- Part 2, estimate: amount with text of labour outside personnel, with its confidence interval, from the labels of
+  Eduardo, one language model and a keyword rule. The amount declared in element 34 is the point of comparison.
+- Part 3: 30 to 40 commitments checked against the contract. Part 4: scenarios for the personnel limit of the LRF, in
+  aggregate only. Both are for the full paper.
+- The abstract uses parts 1 and 2 with the first 100 items, a number fixed before any estimate. The full paper uses 300.
+  Predictions of a model are seen only after the last label.
+- The sample size of 300 was a choice of effort, with no prior calculation. Its margin was computed afterwards:
+  `python3 scripts/annotation_sample.py margin`.
+- Three annotation rules were added (insufficient text, artistic performances, rental): `docs/annotation-guide.md`.
+- Left out unless the interval is too wide: a second sample, more items of elements 36 and 37, several models.
+- Methods behind the design; existence checked, full texts not read yet: monetary unit sampling (ISA 530), Horvitz and
+  Thompson 1952, Neyman 1938, Grimmer and Stewart 2013, Egami et al. 2023, Angelopoulos et al. 2023.
+
 ## 2026-12-25: annotation of commitment texts
 
 Decided by Eduardo. The limits of the pilot (counts and totals only, no text, no annotation) are lifted.
