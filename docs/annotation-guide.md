@@ -70,8 +70,8 @@ sweeping or waste collection.
 
 ## Open
 
-- Criteria of the Manual de Demonstrativos Fiscais (RGF, Annex 1) for outsourcing, support activities and health
-  services: the manual could not be opened on 2026-12-25. `# TODO(verify)` before the final annotation.
+- Criteria of the Manual de Demonstrativos Fiscais (RGF, Annex 1): read in the 6th edition, `docs/standards-bridge.md`. The
+  edition valid for 2024 is still to be checked. `# TODO(verify)`
 - Rulings of TCE/RN on the same point.
 - Agreement: one annotator gives no agreement between people. Eduardo can label part of the items again after some
   weeks, which measures only his own consistency.

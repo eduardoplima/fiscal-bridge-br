@@ -87,7 +87,8 @@ Results: [300 items](docs/labour-estimate-300.md).
   human labels correct its error in the estimate. The keyword rule tells whether a model is needed at all.
 - 30 to 40 commitments checked against the contract, to learn how often the text tells the truth.
 - The link from the texts to the aggregate: how much personnel expenditure would grow if the labour found in the texts
-  counted as personnel. First version, state total: [scenarios](docs/personnel-scenarios-2024.md).
+  counted as personnel. First version, state total: [scenarios](docs/personnel-scenarios-2024.md). The
+  rules of GFSM, IPSAS and Brazil on contracted labour: [bridge](docs/standards-bridge.md).
 
 ## Preliminary results
 

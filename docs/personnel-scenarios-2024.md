@@ -27,3 +27,6 @@ Total expenditure: BRL 18,672 m, of which the base is 44.8%.
 
 The interval covers only the draw of the sample. Total expenditure is the same in every scenario: what changes is its
 composition. The amounts of the base are sums of what was sent, not estimates.
+
+The second scenario is the closest to the test of the Treasury, which leaves support activities out when they are also
+outside the career plan: [sources](standards-bridge.md).

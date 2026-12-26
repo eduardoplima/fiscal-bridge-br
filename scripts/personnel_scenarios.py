@@ -57,7 +57,9 @@ def main():
         rise, low, high = growth(added, margin, base)
         out.append(f"| {name} | {added / 1e6:,.0f} | {rise:+.1%} | {low:+.1%} to {high:+.1%} | {(base + added) / spent:.1%} |")
     out += ["", "The interval covers only the draw of the sample. Total expenditure is the same in every scenario: what changes is its",
-            "composition. The amounts of the base are sums of what was sent, not estimates."]
+            "composition. The amounts of the base are sums of what was sent, not estimates.", "",
+            "The second scenario is the closest to the test of the Treasury, which leaves support activities out when they are also",
+            "outside the career plan: [sources](standards-bridge.md)."]
     text = "\n".join(out) + "\n"
     REPORT.write_text(text, encoding="utf-8")
     print(text)
