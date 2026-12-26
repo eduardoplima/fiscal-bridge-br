@@ -1,5 +1,16 @@
 # Decisions
 
+## 2026-12-26: BERT models with labour split by activity
+
+Decided by Eduardo while the first training was running, before any BERT result was seen.
+
+- Reason: the rule on personnel (`docs/standards-bridge.md`) makes labour in a typical activity the scenario of most interest,
+  and the first training does not tell the activity.
+- Same models, parts, seeds and settings, with labour split in typical and support activity, on all the labels and with no
+  learning curve. The items of labour whose activity the text does not tell are left out of the training.
+- Few examples of each activity: a weaker result is expected. The rule for more labels still looks only at the first training.
+- Urban cleaning: the labels do not change. Whether it counts as personnel is a question for the scenarios.
+
 ## 2026-12-26: several classifiers, one of them the main one
 
 Decided by Eduardo before any of these models was run on the labels. It replaces "one language model, no BERT" below.

@@ -30,7 +30,7 @@ from urllib.parse import urlparse
 from annotation_sample import FRAME, ITEMS, KEY, LABELS, SIZES, TCE, mask
 from estimate_labour import ASSISTED, INSUFFICIENT, LABOUR, estimate
 from run_siai import read_env
-from train_bert import FRACTIONS, PARTS, SEEDS, labels_version
+from train_bert import FRACTIONS, PARTS, SEEDS, TYPICAL, WITH_ACTIVITY, labels_version, split_labour
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEME, PROMPT, EXAMPLES = (ROOT / "codebook" / n for n in
@@ -196,15 +196,15 @@ def paired_bootstrap(clusters, replicates=REPLICATES, seed=2024):
             min(1.0, 2 * (min(below, above) + 1) / (replicates + 1)))
 
 
-def bert_labels(records, fraction=1.0):
+def bert_labels(records, fraction=1.0, classes=OBJECTS):
     """{seed: {item: label}} and {item: label of the mean probability over the seeds}."""
     seeds, total = {}, {}
-    best = lambda v: OBJECTS[max(range(len(OBJECTS)), key=v.__getitem__)]
+    best = lambda v: classes[max(range(len(classes)), key=v.__getitem__)]
     for r in records:
         if r["fraction"] == fraction:
             for item, v in r["probabilities"].items():
                 seeds.setdefault(r["seed"], {})[item] = best(v)
-                total[item] = [a + b for a, b in zip(total.get(item, [0] * len(OBJECTS)), v)]
+                total[item] = [a + b for a, b in zip(total.get(item, [0] * len(classes)), v)]
     return seeds, {i: best(v) for i, v in total.items()}
 
 
@@ -233,9 +233,31 @@ def learning_curve(human, bert):
     return out
 
 
+def activity_table(rows, amounts, activity, sources):
+    """Lines of the report on labour in a typical activity, the closest to what the fiscal rule counts as personnel."""
+    if not sources:
+        return []
+    total, alone = sum(amounts.values()), estimate(rows, amounts, lambda r: activity[r["item"]] == TYPICAL)
+    out = ["", "## Labour in a typical activity", "",
+           "The part of labour closest to what the fiscal rule counts as personnel (docs/standards-bridge.md). BERT models trained",
+           "again with labour split in two, decided after the rule was read. Same columns as above.", "",
+           "| Classifier | Precision | Recall | Amount, BRL m | Error to correct | Margin |", "|---|---|---|---|---|---|",
+           f"| Labels alone | | | {alone[0] / 1e6:,.0f} | | +/-{alone[1] / total:.1%} |"]
+    for name, label in sources.items():
+        found, true = [label.get(r["item"]) == TYPICAL for r in rows], [activity[r["item"]] == TYPICAL for r in rows]
+        hit = sum(a and b for a, b in zip(found, true))
+        raw = estimate(rows, amounts, lambda r: label.get(r["item"]) == TYPICAL)
+        bias = estimate(rows, amounts, lambda r: (activity[r["item"]] == TYPICAL) - (label.get(r["item"]) == TYPICAL))
+        out.append(f"| {name} | {hit / sum(found) if sum(found) else 0:.2f} | {hit / sum(true):.2f} | {raw[0] / 1e6:,.0f} | "
+                   f"{bias[0] / total:+.1%} | +/-{bias[1] / total:.1%} |")
+    return out
+
+
 def evaluate():
     texts = {r["item"]: r["text"] for r in csv.DictReader(open(ITEMS, encoding="utf-8"))}
-    human = {r["item"]: r["object"] for r in csv.DictReader(open(LABELS, encoding="utf-8"))}  # the last line holds
+    last = {r["item"]: r for r in csv.DictReader(open(LABELS, encoding="utf-8"))}  # the last line holds
+    human, activity = ({i: r[k] for i, r in last.items()} for k in ("object", "activity"))
+    typical = {}
     amounts = dict.fromkeys(SIZES, 0.0)
     for r in csv.DictReader(open(FRAME, encoding="utf-8")):
         amounts[r["element"]] += max(0, float(r["amount"]) + float(r["reinforced"]) - float(r["cancelled"]))
@@ -251,9 +273,17 @@ def evaluate():
         else:
             bert[path.stem[5:]] = records
             sources[path.stem[5:]] = bert_labels(records)[1]
+    version = labels_version([{"item": i, "object": split_labour(human[i], activity[i])} for i in texts])
+    for path in sorted(OUT.glob("activity_*.jsonl")):
+        records = [json.loads(line) for line in open(path, encoding="utf-8")]
+        if len(records) == PARTS * len(SEEDS) and records[0]["labels"] == version:
+            typical[path.stem[9:]] = bert_labels(records, classes=WITH_ACTIVITY)[1]
+        else:
+            print(f"{path.name}: incomplete or trained on other labels, left out", file=sys.stderr)
     for model in MODELS:
         found = answers(output_path("items", model))
         if found:
+            typical[model] = {i: (r["label"] or {}).get("activity") for i, r in found.items()}
             sources[model] = {i: (r["label"] or {}).get("object") for i, r in found.items()}
     rows = [{"item": r["item"], "element": r["element"], "city": r["city"], "human": human[r["item"]],
              "weight": float(r["net_amount"]) / float(r["probability"])}
@@ -304,6 +334,7 @@ def evaluate():
     if len(present) > 1:
         same = sum(len({sources[m].get(r["item"]) for m in present}) == 1 for r in rows)
         out += ["", f"The {len(present)} language models give the same label to {same / len(rows):.0%} of the items. Agreement is not accuracy."]
+    out += activity_table(rows, amounts, activity, typical)
     if bert:
         out += learning_curve(human, bert)
     text = "\n".join(out + detail) + "\n"

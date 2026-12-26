@@ -3,8 +3,9 @@
 Usage:
   uv run --python 3.12 --with torch --with transformers python scripts/train_bert.py test   # invented texts, one short run
   uv run --python 3.12 --with torch --with transformers python scripts/train_bert.py run    # all; resumable
+  uv run --python 3.12 --with torch --with transformers python scripts/train_bert.py activity  # labour in two, all the labels
 Runs on this machine: only the public weights are downloaded, at a fixed revision. Writes the probabilities of the held-out items,
-one line for each model, seed, fraction and part, to data/raw/tce/classifier/bert_<name>.jsonl, which Git ignores.
+one line for each model, seed, fraction and part, to data/raw/tce/classifier/bert_<name>.jsonl, or activity_<name>.jsonl, which Git ignores.
 Design: docs/decisions.md, 2026-12-26. The evaluation is in scripts/classify_commitments.py.
 """
 import csv
@@ -27,6 +28,8 @@ MODELS = {
     "GovBERT-BR": ("dccmpmgfinalisticas/GovBERT-BR", "c5054272a23562a05bc34135f4c8d8d7fa9d43b0"),
 }
 OBJECTS = ("mão de obra", "serviço com entrega", "não é serviço", "texto insuficiente")
+TYPICAL, SUPPORT, UNKNOWN = "atividade típica", "atividade de apoio", "não dá para saber"
+WITH_ACTIVITY = (TYPICAL, SUPPORT, *OBJECTS[1:])  # labour split by activity
 PARTS, SEEDS, FRACTIONS = 5, (1, 2, 3, 4, 5), (0.25, 0.5, 0.75, 1.0)
 RATE, EPOCHS, BATCH, GROUP, LENGTH = 3e-5, 10, 16, 4, 256
 
@@ -63,15 +66,15 @@ def sentence(row):
     return f'{row["creditor_type"]}. {row["budget_function"]}. {mask(row["text"])}'
 
 
-def train(model_name, train_rows, test_rows, seed, epochs=EPOCHS):
-    """Probabilities of the test rows, in the order of OBJECTS."""
+def train(model_name, train_rows, test_rows, seed, epochs=EPOCHS, classes=OBJECTS):
+    """Probabilities of the test rows, in the order of `classes`. The class of a row is in `object`."""
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_linear_schedule_with_warmup
     path, revision = MODELS[model_name]
     device = "mps" if torch.backends.mps.is_available() else "cpu"
     torch.manual_seed(seed)
     tokenizer = AutoTokenizer.from_pretrained(path, revision=revision)
-    model = AutoModelForSequenceClassification.from_pretrained(path, revision=revision, num_labels=len(OBJECTS),
+    model = AutoModelForSequenceClassification.from_pretrained(path, revision=revision, num_labels=len(classes),
                                                                use_safetensors=True).to(device)
     encode = lambda rows: tokenizer([sentence(r) for r in rows], truncation=True, max_length=LENGTH, padding=True,
                                     return_tensors="pt").to(device)
@@ -89,7 +92,7 @@ def train(model_name, train_rows, test_rows, seed, epochs=EPOCHS):
             batch.sort(key=lambda r: len(r["text"]))  # texts of similar length together: less padding and less memory
             for j in range(0, len(batch), GROUP):  # the gradients add up to those of the whole batch
                 group = batch[j:j + GROUP]
-                target = torch.tensor([OBJECTS.index(r["object"]) for r in group], device=device)
+                target = torch.tensor([classes.index(r["object"]) for r in group], device=device)
                 (model(**encode(group), labels=target).loss * len(group) / len(batch)).backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             optimizer.step()
@@ -106,8 +109,13 @@ def train(model_name, train_rows, test_rows, seed, epochs=EPOCHS):
     return found
 
 
-def load():
-    labels = {r["item"]: r["object"] for r in csv.DictReader(open(LABELS, encoding="utf-8"))}  # the last line holds
+def split_labour(object_, activity):
+    """The class with labour split by activity; None for labour whose activity the text does not tell."""
+    return object_ if object_ != OBJECTS[0] else None if activity == UNKNOWN else activity
+
+
+def load(classes=OBJECTS):
+    labels = {r["item"]: r["object"] if classes is OBJECTS else split_labour(r["object"], r["activity"]) for r in csv.DictReader(open(LABELS, encoding="utf-8"))}  # the last line holds
     city = {r["item"]: r["city"] for r in csv.DictReader(open(KEY, encoding="utf-8"))}
     return [{**r, "object": labels[r["item"]], "city": city[r["item"]]} for r in csv.DictReader(open(ITEMS, encoding="utf-8"))]
 
@@ -117,13 +125,13 @@ def labels_version(rows):
     return hashlib.sha256(json.dumps([(r["item"], r["object"]) for r in rows]).encode()).hexdigest()[:8]
 
 
-def run():
-    rows = load()
+def run(prefix="bert", classes=OBJECTS, fractions=FRACTIONS):
+    rows = load(classes)
     by_item, part, version = {r["item"]: r for r in rows}, split(rows), labels_version(rows)
     print("items by part:", dict(sorted(Counter(part.values()).items())), "| labels", version, flush=True)
     OUT.mkdir(exist_ok=True)
     for name in MODELS:
-        path = OUT / f"bert_{name}.jsonl"
+        path = OUT / f"{prefix}_{name}.jsonl"
         old = [json.loads(line) for line in open(path, encoding="utf-8")] if path.exists() else []
         if any(r["labels"] != version for r in old):
             sys.exit(f"{path.name} was made with other labels: move it first")
@@ -131,13 +139,14 @@ def run():
         with open(path, "a", encoding="utf-8") as f:
             for seed in SEEDS:
                 for p in range(PARTS):
-                    sets = nested([i for i in part if part[i] != p], seed)
+                    # labour of unknown activity is predicted but teaches nothing; there is none without the split
+                    sets = nested([i for i in part if part[i] != p and by_item[i]["object"]], seed)
                     test = [r for r in rows if part[r["item"]] == p]
                     for fraction, items in sets.items():
-                        if (seed, fraction, p) in done:
+                        if fraction not in fractions or (seed, fraction, p) in done:
                             continue
                         start = time.time()
-                        found = train(name, [by_item[i] for i in items], test, seed)
+                        found = train(name, [by_item[i] for i in items], test, seed, classes=classes)
                         f.write(json.dumps({"model": MODELS[name][0], "revision": MODELS[name][1], "labels": version,
                                             "seed": seed, "fraction": fraction, "part": p, "trained_on": len(items),
                                             "probabilities": {r["item"]: v for r, v in zip(test, found)}}) + "\n")
@@ -155,4 +164,4 @@ def test():
 
 
 if __name__ == "__main__":
-    {"test": test, "run": run}[sys.argv[1]]()
+    {"test": test, "run": run, "activity": lambda: run("activity", WITH_ACTIVITY, (1.0,))}[sys.argv[1]]()
